@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokéCanvas — Ferramentas para bottons de 37 mm</title>
+<meta name="description" content="Ferramentas para bottons de 37mm (3,7cm): ajuste de imagens, folhas A4 em PDF e posts para Instagram.">
+<meta name="author" content="Ruan Oliveira Lima">
+<meta name="repository" content="https://github.com/limaoruan/pokecanvas">
+<meta name="application-name" content="PokéCanvas">
+<meta name="theme-color" content="#eef1f5">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index, follow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PokéCanvas">
+<meta property="og:title" content="PokéCanvas — Ferramentas para bottons de 37 mm">
+<meta property="og:description" content="Ajuste imagens, monte folhas A4 em PDF e crie posts para Instagram dos seus bottons de 37 mm. Funciona no navegador e offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://limaoruan.github.io/pokecanvas/">
+<meta property="og:site_name" content="PokéCanvas">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://limaoruan.github.io/pokecanvas/pokecanvas-og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo do PokéCanvas ao lado do texto: Ferramentas para bottons de 37 mm (3,7 cm)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PokéCanvas — Ferramentas para bottons de 37 mm">
+<meta name="twitter:description" content="Ajuste imagens, monte folhas A4 em PDF e crie posts para Instagram dos seus bottons de 37 mm.">
+<meta name="twitter:image" content="https://limaoruan.github.io/pokecanvas/pokecanvas-og-image.png">
+<meta name="twitter:image:alt" content="Logo do PokéCanvas ao lado do texto: Ferramentas para bottons de 37 mm (3,7 cm)">
+<meta name="twitter:creator" content="@limaoruan">
+<link rel="canonical" href="https://limaoruan.github.io/pokecanvas/">
+<link rel="me" href="https://www.instagram.com/limaoruan">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="pokecanvas-favicon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="pokecanvas-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PokéCanvas",
+  "url": "https://limaoruan.github.io/pokecanvas/",
+  "description": "Ferramentas para bottons de 37 mm (3,7 cm): ajuste de imagens, folhas A4 em PDF e posts para Instagram. Funciona no navegador e offline.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Qualquer sistema com navegador moderno",
+  "browserRequirements": "Requer JavaScript",
+  "inLanguage": "pt-BR",
+  "image": "https://limaoruan.github.io/pokecanvas/pokecanvas-og-image.png",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "codeRepository": "https://github.com/limaoruan/pokecanvas",
+  "author": {
+    "@type": "Person",
+    "name": "Ruan Oliveira Lima",
+    "url": "https://www.instagram.com/limaoruan"
+  },
+  "featureList": [
+    "Gerar PDF: folha A4 com até 20 bottons",
+    "Ajustar IMG: imagem quadrada de 38 mm em PNG",
+    "Postar BTN: post de Instagram 1920 × 2400 px com a arte sobre uma foto real"
+  ]
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#14161b;--mute:#5d6572;--line:#d6dbe3;--accent:#d7263d;--accent-ink:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 "Baloo 2",system-ui,sans-serif}
+body.progress-active{overflow:hidden}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;margin:0;font-size:1.9rem;font-weight:600}
+.brand-logo{width:42px;height:42px;object-fit:contain;flex:none;overflow:hidden;font-size:0}
+header p{margin:2px 0 0;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+	.bar>div{max-width:1100px;margin:0 auto;padding:10px 16px;min-height:57px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.bar .count{font-weight:600}
+.bar label.chk{display:flex;gap:6px;align-items:center;color:var(--mute);cursor:pointer}
+.sp{flex:1}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 14px;cursor:pointer}
+button:hover:not(:disabled),.btn:hover{border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.primary:hover:not(:disabled){border-color:var(--ink)}
+:focus-visible{outline:3px solid #1d6fe0;outline-offset:2px}
+main{max-width:420px;margin:0 auto;padding:16px}
+.row .arrow{font-size:1.3rem;line-height:1;padding:2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;font-size:1rem;font-weight:600}
+.stage{display:grid;place-items:center;padding:6px;border-radius:10px;background:repeating-conic-gradient(#f4f6f9 0 25%,#fff 0 50%) 0 0/16px 16px}
+.stage canvas{width:100%;max-width:280px;aspect-ratio:1;border-radius:50%}
+.zoom{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:.9rem}
+.zoom input{flex:1;min-width:0;accent-color:var(--accent)}
+.zoom .num{flex:none;width:68px;font:inherit;color:var(--ink);padding:3px 6px;border:1px solid var(--line);border-radius:8px;text-align:right}
+.label-control{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:.9rem}
+.label-control input[type=text]{flex:1;min-width:0;font:inherit;color:var(--ink);padding:4px 7px;border:1px solid var(--line);border-radius:8px}
+.label-control input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.label-count{flex:none;min-width:42px;text-align:right;font-size:.8rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row>*{display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;padding:5px 8px}
+input[type=file]{display:none}
+.hint{color:var(--mute);font-size:.85rem}
+#post-logo-info{min-height:4.2em} /* reserva 3 linhas (3 × line-height 1,4) para o texto não mudar a altura do card */
+.tabs{max-width:1100px;margin:0 auto;padding:8px 16px 0;display:flex;gap:6px}
+.tabs button{border-radius:10px 10px 0 0;border-bottom:none;padding:6px 18px;font-weight:600;white-space:nowrap;line-height:1.4}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+[hidden]{display:none!important}
+.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,40px);gap:4px;justify-content:center}
+.pad button{padding:0;font-size:1.1rem;touch-action:none;user-select:none}
+.pad .up{grid-column:2;grid-row:1}.pad .lf{grid-column:1;grid-row:2}.pad .rt{grid-column:3;grid-row:2}.pad .dn{grid-column:2;grid-row:3}
+.cor{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:.9rem}
+.cor input[type=color]{flex:none;width:44px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+.cor .num{flex:none;width:92px;font:inherit;color:var(--ink);padding:3px 6px;border:1px solid var(--line);border-radius:8px;text-transform:uppercase}
+.post-main{max-width:420px;margin:0 auto;padding:16px}
+.post-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;container-type:inline-size}
+.post-card h2{margin:0;font-size:1rem;font-weight:600}
+.post-preview{width:min(88vw,380px);align-self:center;aspect-ratio:1920/2400;position:relative;overflow:hidden;border-radius:10px;background:#111;border:1px solid var(--line)}
+.post-preview canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.post-verse{position:absolute;left:4%;right:4%;bottom:5.2%;display:flex;flex-direction:column;align-items:center;color:#171412;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:11px;line-height:1.25;text-align:center;white-space:nowrap}
+.post-verse div{margin:0}
+.post-zoom{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:.9rem}
+.post-zoom input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.post-zoom .num{flex:none;width:68px;font:inherit;color:var(--ink);padding:3px 6px;border:1px solid var(--line);border-radius:8px;text-align:right}
+.post-pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,40px);gap:4px;justify-content:center}
+.post-pad button{padding:0;font-size:1.1rem;touch-action:none;user-select:none}
+.post-pad .up{grid-column:2;grid-row:1}.post-pad .lf{grid-column:1;grid-row:2}.post-pad .rt{grid-column:3;grid-row:2}.post-pad .dn{grid-column:2;grid-row:3}
+.post-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.post-actions>*{display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;padding:5px 8px}
+.sheet-nav{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:nowrap;padding:0;margin:0;max-width:none}
+.sheet-nav select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;width:80px;max-width:80px}
+.sheet-nav button{padding:4px 10px;min-width:34px;font-weight:600}
+#p-pdf .bar>div{flex-wrap:nowrap}
+#p-pdf .bar .count{white-space:nowrap}
+#p-pdf #pdf{flex:none;white-space:nowrap}
+.progress-overlay{position:fixed!important;inset:0;z-index:9999;display:grid;place-items:center;width:100vw;height:100dvh;min-height:100%;background:rgba(20,22,27,.28);padding:20px;transform:translateZ(0);contain:paint;overscroll-behavior:contain}
+.progress-box{width:min(360px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(20,22,27,.2);text-align:center}
+.progress-title{font-weight:600;margin-bottom:12px}
+.progress-track{height:12px;background:#e7ebf0;border-radius:999px;overflow:hidden}
+.progress-fill{display:block;width:0;height:100%;background:var(--accent);border-radius:999px;transition:width .12s linear}
+.progress-percent{margin-top:8px;color:var(--mute);font-size:.9rem}
+footer{max-width:1100px;margin:24px auto 0;padding:18px 16px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;text-align:center}
+footer p{margin:0;line-height:1.15}
+footer a{color:inherit;text-decoration:none;font-weight:600}
+footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline}
+@media(max-width:480px){#p-pdf .sheet-nav{gap:3px;padding:0}#p-pdf .sheet-nav select{width:80px;max-width:80px;padding:4px 5px}#p-pdf .sheet-nav button{min-width:30px;padding:4px 7px}#p-pdf #pdf{padding:5px 8px}}
+@media(max-width:480px){.tabs{gap:4px;padding:8px 12px 0}.tabs button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:.92rem}.bar>div{min-height:53px}main,.post-main{padding:10px 8px}.card,.post-card{padding:10px}.row>*{padding:5px 4px;font-size:.85rem}header{padding:16px 12px 6px}.bar>div{padding:8px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="brand"><img class="brand-logo" src="pokecanvas-logo.png" alt="Logo PokéCanvas" onerror="this.hidden=true"><span>PokéCanvas</span></h1>
+  <p>Ferramentas para bottons de 37mm (3,7cm)</p>
+</header>
+<noscript><p style="max-width:1100px;margin:12px auto;padding:0 16px;color:#5a626e">O PokéCanvas precisa de JavaScript para funcionar. Ative-o no navegador para usar: <strong>Gerar PDF</strong> (folha A4 com até 20 bottons de 37 mm), <strong>Ajustar IMG</strong> (imagem quadrada de 38 mm em PNG) e <strong>Postar BTN</strong> (post de Instagram com a arte sobre uma foto real).</p></noscript>
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" id="t-pdf" aria-selected="true" aria-controls="p-pdf">Gerar PDF</button>
+  <button type="button" role="tab" id="t-img" aria-selected="false" aria-controls="p-img">Ajustar IMG</button>
+  <button type="button" role="tab" id="t-post" aria-selected="false" aria-controls="p-post">Postar BTN</button>
+</nav>
+<div id="p-pdf" role="tabpanel" aria-labelledby="t-pdf">
+<div class="bar"><div>
+  <span class="count" id="count"></span>
+  <div class="sheet-nav" aria-label="Gerenciar folhas">
+    <select id="sheet-select" aria-label="Selecionar folha"></select>
+    <button id="sheet-add" type="button" aria-label="Adicionar folha" title="Adicionar folha">+</button>
+    <button id="sheet-del" type="button" aria-label="Remover folha" title="Remover folha">−</button>
+  </div>
+  <span class="sp"></span>
+  <button id="pdf" class="primary" type="button">Gerar PDF</button>
+</div></div>
+<main id="list"></main>
+</div>
+<div id="p-img" role="tabpanel" aria-labelledby="t-img" hidden>
+<div class="bar"><div>
+  <span class="count">Uma imagem por vez</span>
+  <span class="sp"></span>
+  <button id="a-dl" class="primary" type="button" disabled>Baixar imagem</button>
+</div></div>
+<main>
+<section class="card">
+  <h2>Ajustar imagem</h2>
+  <div class="stage"><canvas id="a-cv"></canvas></div>
+  <div class="zoom"><span>Zoom</span><input id="a-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte"><input id="a-num" type="text" class="num" inputmode="decimal" enterkeyhint="done" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><span>×</span></div>
+  <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois).</div>
+  <div class="pad" aria-label="Mover a arte">
+    <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima" disabled>▲</button>
+    <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda" disabled>◀</button>
+    <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita" disabled>▶</button>
+    <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo" disabled>▼</button>
+  </div>
+  <div class="hint">Cada toque move a arte 0,1 mm (segure para repetir). No computador, as setas do teclado também movem.</div>
+  <div class="cor"><span>Cor do fundo</span><input type="color" id="a-color" value="#ffffff" aria-label="Seletor de cor do fundo"><input type="text" id="a-hex" class="num" value="#FFFFFF" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do fundo em hexadecimal"><button type="button" id="a-clear-bg" aria-label="Limpar fundo (voltar para branco)" disabled>Limpar</button></div>
+  <div class="hint">A cor aparece onde a arte não cobre o círculo (zoom abaixo de 1,00 ou arte deslocada).</div>
+  <div class="hint">A linha vermelha (37 mm) é só um guia; a imagem baixada não tem essa linha nem o anel preto.</div>
+  <div class="row">
+    <label class="btn">Adicionar imagem<input type="file" id="a-file" accept="image/*"></label>
+    <button type="button" id="a-clear" disabled>Limpar</button>
+  </div>
+</section>
+</main>
+</div>
+<div id="p-post" role="tabpanel" aria-labelledby="t-post" hidden>
+<div class="bar"><div>
+  <span class="count">Post para Instagram</span>
+  <span class="sp"></span>
+  <button id="post-dl" class="primary" type="button" disabled>Baixar post</button>
+</div></div>
+<main class="post-main">
+<section class="post-card">
+  <h2>Postar BTN</h2>
+  <div class="post-preview">
+    <canvas id="post-cv" width="1920" height="2400" aria-label="Prévia do post: botton na foto"></canvas>
+    <img id="post-logo" src="pokebottons-logo-escuro.png" alt="Logo PokéBottons" hidden>
+  </div>
+  <div class="post-zoom"><span>Zoom</span><input id="post-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da foto"><input id="post-num" type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><span>×</span></div>
+  <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois).</div>
+  <div class="post-pad" aria-label="Mover a foto">
+    <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima" disabled>▲</button>
+    <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda" disabled>◀</button>
+    <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita" disabled>▶</button>
+    <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo" disabled>▼</button>
+  </div>
+  <div class="hint">Cada toque move a foto 0,1 mm. Segure para repetir. No computador, as setas também movem.</div>
+  <div class="post-actions">
+    <label class="btn">Adicionar imagem<input type="file" id="post-file" accept="image/*"></label>
+    <button type="button" id="post-clear" disabled>Limpar</button>
+  </div>
+  <div class="post-actions">
+    <label class="btn">Trocar logo<input type="file" id="post-logo-file" accept="image/*"></label>
+    <button type="button" id="post-logo-reset" aria-label="Limpar logo (voltar para a logo padrão)">Limpar</button>
+  </div>
+  <div class="hint" id="post-logo-info">A arte entra no botton da foto, em pé, com a luz da foto. Logo no topo, para fundo escuro (“Poké” em branco): 960 × 192 px, proporção 5:1.</div>
+</section>
+</main>
+</div>
+
+<footer>
+  <p><strong>PokéCanvas</strong> (v.1.0) — <a href="https://github.com/limaoruan/pokecanvas" target="_blank" rel="noopener noreferrer">Repositório</a></p>
+  <p>© 2026 <a href="https://www.instagram.com/limaoruan" target="_blank" rel="noopener noreferrer">Ruan Oliveira Lima</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC-BY-SA 4.0</a></p>
+  <p>Ferramentas para ajustar imagens, preparar folhas A4 e criar posts para bottons de 37mm (3,7cm).</p>
+  <p>Processamento local: suas imagens são processadas diretamente no navegador.</p>
+</footer>
+
+<div id="progress-overlay" class="progress-overlay" hidden aria-live="polite" aria-busy="true">
+  <div class="progress-box" role="status">
+    <div id="progress-title" class="progress-title">Gerando…</div>
+    <div class="progress-track"><span id="progress-fill" class="progress-fill"></span></div>
+    <div id="progress-percent" class="progress-percent">0%</div>
+  </div>
+</div>
+
+<script>
+const S={outer:49,ringOut:43,ringIn:38,guide:37,pitch:50,x0:5,y0:5,cols:4,rows:5,max:20,pw:210,ph:297,label:'POKEBOTTONS'};
+let cards=[],uid=0,cur=0,sheets=[],sheetIndex=0;const inverted=true;
+const progressOverlay=document.getElementById('progress-overlay'),progressTitle=document.getElementById('progress-title'),progressFill=document.getElementById('progress-fill'),progressPercent=document.getElementById('progress-percent');
+const fontReady=Promise.all([document.fonts.load('400 20px "Baloo 2"'),document.fonts.load('700 20px "Baloo 2"')]);
+const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+function setProgress(title,pct){const n=Math.max(0,Math.min(100,Math.round(pct)));progressTitle.textContent=title;progressFill.style.width=n+'%';progressPercent.textContent=n+'%';progressOverlay.hidden=false;document.body.classList.add('progress-active');}
+let saveHold=250;
+function saveMsg(b){return `Salvando arquivo (${(b.size/1048576).toFixed(1).replace('.',',')} MB)… aguarde a janela de download`;}
+function endProgress(){saveHold=250;progressOverlay.hidden=true;document.body.classList.remove('progress-active');progressFill.style.width='0%';progressPercent.textContent='0%';}
+function canvasPng(cv){return new Promise((resolve,reject)=>cv.toBlob(b=>{if(!b)reject(new Error('Não foi possível criar o PNG.'));else resolve(b);},'image/png'));}
+function blobDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();saveHold=Math.min(8000,1500+blob.size/1048576*80);setTimeout(()=>URL.revokeObjectURL(url),300000);}
+const list=document.getElementById('list');
+const mk=s=>({id:++uid,img:s?s.img:null,zoom:s?s.zoom:1,ox:s?s.ox:0,oy:s?s.oy:0,labelOn:s?s.labelOn!==false:true,label:s&&typeof s.label==='string'?s.label:S.label});
+const sheetSelect=document.getElementById('sheet-select'),sheetAdd=document.getElementById('sheet-add'),sheetDel=document.getElementById('sheet-del');
+function syncSheet(){if(sheets[sheetIndex])sheets[sheetIndex].cards=cards;}
+function updateSheetsUI(){
+  sheetSelect.innerHTML='';sheets.forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`Folha ${i+1}`;sheetSelect.appendChild(o);});
+  sheetSelect.value=sheetIndex;sheetDel.disabled=sheets.length<=1;
+}
+function switchSheet(i){
+  i=Math.min(sheets.length-1,Math.max(0,Number(i)));syncSheet();sheetIndex=i;cards=sheets[sheetIndex].cards;cur=Math.min(cur,Math.max(0,cards.length-1));updateSheetsUI();build();
+}
+function addSheet(){syncSheet();sheets.push({cards:[mk()]});switchSheet(sheets.length-1);}
+function removeSheet(){if(sheets.length<=1)return;syncSheet();sheets.splice(sheetIndex,1);sheetIndex=Math.max(0,sheetIndex-1);cards=sheets[sheetIndex].cards;cur=Math.min(cur,Math.max(0,cards.length-1));updateSheetsUI();build();}
+sheetSelect.onchange=()=>switchSheet(sheetSelect.value);
+sheetAdd.onclick=addSheet;sheetDel.onclick=removeSheet;
+
+function okZoomPrefix(t,mn){if(!t)return true;if(mn<1&&(t==='0'||t==='0,'))return true;const [a,b='']=t.split(',');const lo=parseFloat(a+'.'+b.padEnd(2,'0')),hi=parseFloat(a+'.'+b.padEnd(2,'9'));return hi>=mn&&lo<=4;}
+
+function clamp(c){
+  c.zoom=Math.min(4,Math.max(0.25,c.zoom));
+  if(!c.img)return;
+  const k=Math.max(S.ringIn/c.img.naturalWidth,S.ringIn/c.img.naturalHeight)*c.zoom;
+  const edge=2;
+  const mx=Math.max(0,(c.img.naturalWidth*k+S.ringIn)/2-edge),my=Math.max(0,(c.img.naturalHeight*k+S.ringIn)/2-edge);
+  c.ox=Math.min(mx,Math.max(-mx,c.ox));c.oy=Math.min(my,Math.max(-my,c.oy));
+}
+
+function draw(cv,c,ppm,preview,showLabel=true){
+  const n=Math.round(S.ringOut*ppm),m=n/2,ctx=cv.getContext('2d');
+  cv.width=cv.height=n;
+  if(!preview){ctx.fillStyle='#fff';ctx.fillRect(0,0,n,n);}
+  ctx.fillStyle='#000';ctx.beginPath();ctx.arc(m,m,S.ringOut/2*ppm,0,7);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(m,m,S.ringIn/2*ppm,0,7);ctx.clip();
+  ctx.fillStyle=preview?(c.bg||'#fff'):'#fff';ctx.fillRect(0,0,n,n);
+  if(c.img){
+    const k=Math.max(S.ringIn/c.img.naturalWidth,S.ringIn/c.img.naturalHeight)*c.zoom*ppm;
+    const w=c.img.naturalWidth*k,h=c.img.naturalHeight*k;
+    ctx.drawImage(c.img,m+c.ox*ppm-w/2,m+c.oy*ppm-h/2,w,h);
+  }
+  ctx.restore();
+  if(showLabel&&c.labelOn!==false){
+    // Texto curvo no anel: área vertical de 1,8 mm, margem inferior de 0,1 mm
+    // e margem superior de 0,6 mm; o deslocamento de 0,25 mm preserva esse ajuste.
+    const fs=2.65*ppm,r=(S.ringOut+S.ringIn)/4*ppm,cap=1.8*ppm,step=(2*Math.PI/51),t=typeof c.label==='string'?c.label:S.label;
+    ctx.font=`700 ${fs}px "Baloo 2"`;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    [...t].forEach((ch,i)=>{
+      let a=(i-(t.length-1)/2)*step;
+      ctx.save();ctx.translate(m,m);
+      if(inverted){ctx.rotate(-a);ctx.translate(0,-(r+cap/2-0.25*ppm));ctx.rotate(Math.PI);}
+      else{ctx.rotate(a);ctx.translate(0,-(r-cap/2));}
+      ctx.fillText(ch,0,0);ctx.restore();
+    });
+  }
+  if(preview){ // guia de corte (37 mm): só na tela, nunca no PDF
+    ctx.beginPath();ctx.arc(m,m,S.guide/2*ppm,0,7);
+    ctx.lineWidth=0.6*ppm;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.lineWidth=0.3*ppm;ctx.strokeStyle='#d7263d';ctx.stroke();
+  }
+}
+
+function build(){
+  if(cur>=cards.length)cur=cards.length-1;if(cur<0)cur=0;
+  list.innerHTML='';
+  {const i=cur,c=cards[i];
+    const el=document.createElement('section');el.className='card';
+    el.innerHTML=`<h2>Botton ${cards.length-i} de ${cards.length}</h2>
+      <div class="stage"><canvas></canvas></div>
+      <div class="zoom"><span>Zoom</span><input type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte ${cards.length-i}"><input type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><span>×</span></div>
+      <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois).</div>
+      <label class="label-control"><input type="checkbox" class="label-toggle"><span>Texto</span><input type="text" class="label-text" maxlength="51" autocomplete="off" aria-label="Texto do anel, máximo de 51 caracteres"><span class="label-count">0/51</span></label>
+      <div class="pad pdf-pad" aria-label="Mover a arte">
+        <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima">▲</button>
+        <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda">◀</button>
+        <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita">▶</button>
+        <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo">▼</button>
+      </div>
+      <div class="hint">Cada toque move a arte 0,1 mm (segure para repetir). A linha vermelha (37 mm) é só um guia e não vai para o PDF.</div>
+      <div class="row">
+        <label class="btn">Escolher arte<input type="file" accept="image/*"></label>
+        <button type="button" data-a="copy">Copiar</button>
+        <button type="button" data-a="add">Novo botton</button>
+        <button type="button" data-a="del">Remover</button>
+      </div>`;
+    const cv=el.querySelector('canvas'),rg=el.querySelector('input[type=range]'),fi=el.querySelector('input[type=file]'),pdfPad=[...el.querySelectorAll('.pdf-pad button')];
+    const redraw=()=>draw(cv,c,10,true);
+    const num=el.querySelector('.num');
+    const labelToggle=el.querySelector('.label-toggle'),labelText=el.querySelector('.label-text'),labelCount=el.querySelector('.label-count');
+    const syncLabel=()=>{labelToggle.checked=c.labelOn!==false;labelText.value=c.label??S.label;labelCount.textContent=`${[...labelText.value].length}/51`;};
+    syncLabel();
+    labelToggle.onchange=()=>{c.labelOn=labelToggle.checked;redraw();};
+    labelText.oninput=()=>{c.label=[...labelText.value].slice(0,51).join('');labelText.value=c.label;labelCount.textContent=`${[...c.label].length}/51`;redraw();};
+    let last='';const sync=()=>{rg.value=Math.log2(c.zoom);num.value=last=c.zoom.toFixed(2).replace('.',',');pdfPad.forEach(b=>b.disabled=!c.img);};
+    sync();
+    rg.oninput=()=>{c.zoom=Math.pow(2,+rg.value);clamp(c);sync();redraw();};
+    const okPrefix=(t,mn=0.25)=>okZoomPrefix(t,mn);
+    num.oninput=()=>{let [a='',...r]=num.value.replace('.',',').replace(/[^\d,]/g,'').split(',');if(r.length&&!a)a='0';let t=a.slice(0,1);if(r.length)t+=','+r.join('').slice(0,2);if(!okPrefix(t))t=last;num.value=last=t;const v=parseFloat(t.replace(',','.'));if(v>=0.25&&v<=4){c.zoom=Math.round(v*100)/100;rg.value=Math.log2(c.zoom);clamp(c);redraw();}};
+    num.onchange=()=>{const v=parseFloat(num.value.replace(',','.'));if(!isNaN(v))c.zoom=Math.min(4,Math.max(0.25,Math.round(v*100)/100));clamp(c);sync();redraw();};
+    const load=f=>{if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{c.img=im;c.zoom=1;c.ox=c.oy=0;sync();redraw();};im.src=URL.createObjectURL(f);};
+    fi.onchange=()=>load(fi.files[0]);
+    cv.ondragover=e=>e.preventDefault();
+    cv.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0]);};
+    cv.addEventListener('wheel',e=>{e.preventDefault();c.zoom=Math.min(4,Math.max(.25,Math.round(c.zoom*(e.deltaY<0?1.06:.94)*100)/100));clamp(c);sync();redraw();},{passive:false});
+    pdfPad.forEach(b=>{const dx=+b.dataset.dx,dy=+b.dataset.dy;let timer=null;const move=()=>{if(!c.img)return;c.ox+=dx*.1;c.oy+=dy*.1;clamp(c);redraw();};const stop=()=>{if(timer){clearInterval(timer);timer=null;}};b.addEventListener('pointerdown',e=>{e.preventDefault();move();stop();timer=setInterval(move,90);});['pointerup','pointerleave','pointercancel','blur'].forEach(ev=>b.addEventListener(ev,stop));b.addEventListener('click',e=>{if(e.detail===0)move();});});
+    el.querySelector('[data-a=copy]').onclick=()=>{cards.unshift(mk(c));cur=0;build();};
+    el.querySelector('[data-a=add]').onclick=()=>{if(cards.length<S.max){cards.unshift(mk());cur=0;build();}};
+    el.querySelector('[data-a=add]').disabled=cards.length>=S.max;
+    el.querySelector('[data-a=del]').onclick=()=>{cards.splice(i,1);build();};
+    el.querySelector('[data-a=copy]').disabled=cards.length>=S.max;
+    el.querySelector('[data-a=del]').disabled=cards.length<=1;
+    const arrow=(t,l,d)=>{const b=document.createElement('button');b.type='button';b.className='arrow';b.textContent=t;b.setAttribute('aria-label',l);b.disabled=cur+d<0||cur+d>=cards.length;b.onclick=()=>{cur+=d;build();};return b;};
+    el.querySelector('.row').prepend(arrow('‹','Botton anterior',-1),arrow('›','Próximo botton',1));
+    list.appendChild(el);redraw();}
+  document.getElementById('count').textContent=`${cards.length} de ${S.max}`;
+  updateSheetsUI();
+}
+
+
+document.getElementById('pdf').onclick=async e=>{
+  const btn=e.currentTarget;btn.disabled=true;btn.textContent='Gerando…';setProgress('Preparando PDF…',0);
+  try{
+    await nextFrame();setProgress('Carregando fonte…',8);await fontReady;setProgress('Fonte carregada…',12);
+    const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+    const gw=S.cols*S.outer+(S.cols-1)*(S.pitch-S.outer),gh=S.rows*S.outer+(S.rows-1)*(S.pitch-S.outer);
+    const x0=S.x0,y0=S.y0,off=(S.outer-S.ringOut)/2,tmp=document.createElement('canvas');
+    const ppm=1920/S.ringIn;
+    syncSheet();const total=sheets.reduce((n,s)=>n+s.cards.length,0);let done=0;
+    for(let si=0;si<sheets.length;si++){
+      const sheet=sheets[si];if(si)doc.addPage();
+      for(let j=sheet.cards.length-1,i=0;j>=0;j--,i++){
+        const c=sheet.cards[j],x=x0+(i%S.cols)*S.pitch,y=y0+Math.floor(i/S.cols)*S.pitch;
+        draw(tmp,c,ppm,false);
+        doc.addImage(await blobDataURL(await canvasPng(tmp)),'PNG',x+off,y+off,S.ringOut,S.ringOut);
+        doc.setDrawColor(0);doc.setLineWidth(0.25);doc.circle(x+S.outer/2,y+S.outer/2,S.outer/2,'S');
+        done++;setProgress(`Processando botton ${done} de ${total}…`,12+done/total*73);await nextFrame();
+      }
+    }
+    const p=n=>String(n).padStart(2,'0'),t=new Date();
+    setProgress('Montando arquivo PDF…',90);await nextFrame();
+    setProgress('Finalizando PDF…',96);await nextFrame();
+    const pdfBlob=doc.output('blob'),pdfName=`PokéCanvas_${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}_${p(t.getHours())}${p(t.getMinutes())}${p(t.getSeconds())}.pdf`;
+    downloadBlob(pdfBlob,pdfName);
+    setProgress(saveMsg(pdfBlob),100);await nextFrame();tmp.width=tmp.height=0;
+  }finally{btn.disabled=false;btn.textContent='Gerar PDF';setTimeout(endProgress,saveHold);}
+};
+
+let tab='pdf';
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
+  if(tab==='img'){const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();moveAdj(m[0],m[1]);}return;}
+  if(tab==='post'){const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();movePost(m[0],m[1]);}return;}
+  if(tab==='pdf'){const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m&&cards[cur]){e.preventDefault();cards[cur].ox+=m[0]*.1;cards[cur].oy+=m[1]*.1;clamp(cards[cur]);build();}return;}
+  const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d&&cur+d>=0&&cur+d<cards.length){cur+=d;build();}
+});
+
+/* ===== Aba "Ajustar IMG" (uma imagem por vez) ===== */
+const MINZ=0.25,MAXZ=4,STEP=0.1;
+const adj={img:null,zoom:1,ox:0,oy:0,bg:'#ffffff'};
+const $=id=>document.getElementById(id);
+const aCv=$('a-cv'),aRg=$('a-rg'),aNum=$('a-num'),aColor=$('a-color'),aHex=$('a-hex'),aFile=$('a-file'),aClear=$('a-clear'),aClearBg=$('a-clear-bg'),aDl=$('a-dl');
+const pad=[...document.querySelectorAll('.pad button')];
+
+function clampAdj(c){
+  c.zoom=Math.min(MAXZ,Math.max(MINZ,c.zoom));
+  if(!c.img)return;
+  const k=Math.max(S.ringIn/c.img.naturalWidth,S.ringIn/c.img.naturalHeight)*c.zoom;
+  const mx=(c.img.naturalWidth*k+S.ringIn)/2-2,my=(c.img.naturalHeight*k+S.ringIn)/2-2;
+  c.ox=Math.round(Math.min(mx,Math.max(-mx,c.ox))*100)/100;
+  c.oy=Math.round(Math.min(my,Math.max(-my,c.oy))*100)/100;
+}
+const redrawA=()=>draw(aCv,adj,10,true,false);
+let aLast='';
+const aSync=()=>{aRg.value=Math.log2(adj.zoom);aNum.value=aLast=adj.zoom.toFixed(2).replace('.',',');};
+const updClear=()=>{aClear.disabled=!adj.img;aClearBg.disabled=adj.bg==='#ffffff';};
+function refreshA(){
+  const has=!!adj.img;
+  pad.forEach(b=>b.disabled=!has);aDl.disabled=!has;updClear();
+  aSync();redrawA();
+}
+const setZ=z=>{adj.zoom=Math.round(Math.min(MAXZ,Math.max(MINZ,z))*100)/100;clampAdj(adj);aSync();redrawA();};
+function moveAdj(dx,dy){if(!adj.img)return;adj.ox+=dx*STEP;adj.oy+=dy*STEP;clampAdj(adj);redrawA();}
+
+aRg.oninput=()=>setZ(Math.pow(2,+aRg.value));
+aNum.oninput=()=>{
+  let [a='',...r]=aNum.value.replace('.',',').replace(/[^\d,]/g,'').split(',');
+  if(r.length&&!a)a='0';
+  let t=a.slice(0,1);if(r.length)t+=','+r.join('').slice(0,2);
+  if(!okZoomPrefix(t,MINZ))t=aLast;
+  aNum.value=aLast=t;
+  const v=parseFloat(t.replace(',','.'));
+  if(v>=MINZ&&v<=MAXZ){adj.zoom=Math.round(v*100)/100;aRg.value=Math.log2(adj.zoom);clampAdj(adj);redrawA();}
+};
+aNum.onchange=()=>{const v=parseFloat(aNum.value.replace(',','.'));if(!isNaN(v))setZ(v);else aSync();};
+aNum.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();aNum.blur();}};
+aCv.addEventListener('wheel',e=>{e.preventDefault();setZ(adj.zoom*(e.deltaY<0?1.06:.94));},{passive:false});
+
+pad.forEach(b=>{
+  const dx=+b.dataset.dx,dy=+b.dataset.dy;let t=null;
+  const stop=()=>{if(t){clearInterval(t);t=null;}};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();moveAdj(dx,dy);stop();t=setInterval(()=>moveAdj(dx,dy),90);});
+  ['pointerup','pointerleave','pointercancel','blur'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('click',e=>{if(e.detail===0)moveAdj(dx,dy);}); // teclado (Enter/Espaço)
+});
+
+const normHex=v=>{v=v.trim().replace(/^#/,'');if(/^[0-9a-f]{3}$/i.test(v))v=v.split('').map(x=>x+x).join('');return /^[0-9a-f]{6}$/i.test(v)?'#'+v.toLowerCase():null;};
+aColor.oninput=()=>{adj.bg=aColor.value;aHex.value=adj.bg.toUpperCase();updClear();redrawA();};
+aHex.oninput=()=>{
+  aHex.value=aHex.value.replace(/[^#0-9a-fA-F]/g,'');
+  const h=normHex(aHex.value);if(h){adj.bg=h;aColor.value=h;updClear();redrawA();}
+};
+aHex.onchange=()=>{aHex.value=adj.bg.toUpperCase();};
+
+const loadA=f=>{
+  if(!f||!f.type.startsWith('image/'))return;
+  const im=new Image(),u=URL.createObjectURL(f);
+  im.onload=()=>{adj.img=im;adj.zoom=1;adj.ox=adj.oy=0;refreshA();URL.revokeObjectURL(u);};
+  im.src=u;
+};
+aFile.onchange=()=>{loadA(aFile.files[0]);aFile.value='';};
+aCv.ondragover=e=>e.preventDefault();
+aCv.ondrop=e=>{e.preventDefault();loadA(e.dataTransfer.files[0]);};
+aClear.onclick=()=>{adj.img=null;adj.zoom=1;adj.ox=adj.oy=0;refreshA();}; // limpa só a imagem (zoom e posição voltam ao padrão); a cor do fundo é mantida
+aClearBg.onclick=()=>{adj.bg='#ffffff';aColor.value='#ffffff';aHex.value='#FFFFFF';updClear();redrawA();}; // limpa só o fundo: volta para branco
+
+aDl.onclick=async()=>{
+  if(!adj.img)return;
+  aDl.disabled=true;setProgress('Preparando IMG…',0);
+  try{
+    await nextFrame();setProgress('Criando canvas 1920 × 1920…',12);
+    const n=1920,cv=document.createElement('canvas');cv.width=cv.height=n;
+    const ctx=cv.getContext('2d');ctx.imageSmoothingQuality='high';
+    ctx.fillStyle=adj.bg;ctx.fillRect(0,0,n,n);
+    const ppm=n/S.ringIn,k=Math.max(S.ringIn/adj.img.naturalWidth,S.ringIn/adj.img.naturalHeight)*adj.zoom*ppm;
+    const w=adj.img.naturalWidth*k,h=adj.img.naturalHeight*k;
+    ctx.drawImage(adj.img,n/2+adj.ox*ppm-w/2,n/2+adj.oy*ppm-h/2,w,h);setProgress('Compondo imagem…',55);await nextFrame();
+    setProgress('Comprimindo PNG…',75);const blob=await canvasPng(cv);setProgress('PNG pronto…',90);
+    const p=x=>String(x).padStart(2,'0'),t=new Date(),name=`PokéCanvas_IMG_${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}_${p(t.getHours())}${p(t.getMinutes())}${p(t.getSeconds())}.png`;
+    setProgress('Finalizando IMG…',96);await nextFrame();downloadBlob(blob,name);await nextFrame();setProgress(saveMsg(blob),100);cv.width=cv.height=0;
+  }finally{aDl.disabled=false;setTimeout(endProgress,saveHold);}
+};
+
+/* ===== Aba "Postar BTN" (arte aplicada na foto real do botton) ===== */
+const postView=$('post-cv'),postViewCtx=postView.getContext('2d'),postFile=$('post-file'),postClear=$('post-clear'),postDl=$('post-dl'),postLogoFile=$('post-logo-file'),postLogoReset=$('post-logo-reset'),postLogoPreview=$('post-logo'),postLogoInfo=$('post-logo-info');
+const postRg=$('post-rg'),postNum=$('post-num'),postPad=[...document.querySelectorAll('.post-pad button')];
+const POST_LOGO_DEFAULT='pokebottons-logo-escuro.png';
+let postLogo=new Image();
+let postImg=null,postNaturalW=0,postNaturalH=0,postZoom=1,postOx=0,postOy=0,postLast='1,00';
+const postCv={width:1920,height:1920}; // espaço de referência da arte: 38 mm = 1920 px (mesmo de antes)
+const POST_STEP=0.1*postCv.width/S.ringIn,POST_MIN=0.25,POST_MAX=4;
+const POST_SAVE_HOLD=7000; // tempo mínimo (ms) da mensagem "Salvando arquivo…" na aba Postar BTN
+const POST_OUT_W=1920,POST_OUT_H=2400,POST_LOGO_W=960,POST_LOGO_H=192,POST_LOGO_CY=.125;
+// Foto base recortada em 4:5 (1086 × 1357 px) e a elipse da face do botton nela (px da foto; ang em graus)
+const POST_PHOTO={w:1086,h:1357,cx:549.530,cy:757.782,ew:662.489,eh:672.331,ang:143.823};
+const POST_BLEED=1.05; // sangria: a arte passa ~5% da silhueta, sem deixar canto/borda sem preencher
+let postBg='#ffffff';
+function edgeColor(im){ // cor média da borda da arte, usada como fundo onde a arte não cobre
+  try{const n=64,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});
+    x.drawImage(im,0,0,n,n);const d=x.getImageData(0,0,n,n).data;let r=0,g=0,b=0,q=0;
+    for(let i=0;i<n;i++)for(const [px,py] of [[i,0],[i,n-1],[0,i],[n-1,i]]){const o=(py*n+px)*4;if(d[o+3]<8)continue;r+=d[o];g+=d[o+1];b+=d[o+2];q++;}
+    return q?'rgb('+Math.round(r/q)+','+Math.round(g/q)+','+Math.round(b/q)+')':'#ffffff';
+  }catch(e){return '#ffffff';}
+}
+const postPhoto=new Image(),postMask=new Image(),postShade=new Image(),postGlow=new Image(),postLayer=document.createElement('canvas');
+let postAssetsOk=0;
+const postAssetsReady=()=>postAssetsOk===4;
+[[postPhoto,'pokebottons-foto.jpg'],[postMask,'pokebottons-foto-mascara.png'],[postShade,'pokebottons-foto-sombra.jpg'],[postGlow,'pokebottons-foto-brilho.jpg']].forEach(([im,src])=>{
+  im.onload=()=>{postAssetsOk++;if(postAssetsReady())refreshPost();};
+  im.onerror=()=>{postLogoInfo.textContent='Não foi possível carregar '+src+'. Mantenha os arquivos pokebottons-foto*.jpg/png na mesma pasta do index.html.';};
+  im.src=src;
+});
+function clampPost(v,min,max){return Math.min(max,Math.max(min,v));}
+function clampPostOffsets(){
+  if(!postImg)return;
+  const cover=Math.max(postCv.width/postNaturalW,postCv.height/postNaturalH),scale=cover*postZoom;
+  const edge=2*postCv.width/S.ringIn;
+  const mx=Math.max(0,(postNaturalW*scale+postCv.width)/2-edge),my=Math.max(0,(postNaturalH*scale+postCv.height)/2-edge);
+  postOx=clampPost(postOx,-mx,mx);postOy=clampPost(postOy,-my,my);
+}
+function drawPostImage(ctx,destW,destH,destX=0,destY=0){
+  if(!postImg)return;
+  const ratio=destW/postCv.width,cover=Math.max(postCv.width/postNaturalW,postCv.height/postNaturalH),scale=cover*postZoom*ratio;
+  const w=postNaturalW*scale,h=postNaturalH*scale;
+  ctx.drawImage(postImg,destX+destW/2+postOx*ratio-w/2,destY+destH/2+postOy*ratio-h/2,w,h);
+}
+// Foto + arte. A arte é deformada só pela perspectiva da elipse (sem girar: fica em pé, como o suporte),
+// multiplicada pela sombra da foto (luz natural, curvatura, bordas) e recortada pela máscara da face.
+function composePost(ctx,W,H,layer=postLayer){
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(postPhoto,0,0,W,H);
+  if(!postImg)return;
+  if(layer.width!==W||layer.height!==H){layer.width=W;layer.height=H;}
+  const lc=layer.getContext('2d');
+  lc.setTransform(1,0,0,1,0,0);lc.globalCompositeOperation='source-over';lc.imageSmoothingEnabled=true;lc.imageSmoothingQuality='high';
+  lc.clearRect(0,0,W,H);lc.fillStyle=postBg;lc.fillRect(0,0,W,H);
+  const P=POST_PHOTO,s=W/P.w,t=P.ang*Math.PI/180,co=Math.cos(t),si=Math.sin(t),ax=P.ew/2,ay=P.eh/2;
+  const m11=co*co*ax+si*si*ay,m12=co*si*(ax-ay),m21=m12,m22=si*si*ax+co*co*ay,k=s*POST_BLEED/(postCv.width/2);
+  lc.setTransform(k*m11,k*m21,k*m12,k*m22,s*P.cx-s*POST_BLEED*(m11+m12),s*P.cy-s*POST_BLEED*(m21+m22));
+  drawPostImage(lc,postCv.width,postCv.height,0,0);
+  lc.setTransform(1,0,0,1,0,0);
+  lc.globalCompositeOperation='multiply';lc.drawImage(postShade,0,0,W,H);
+  lc.globalCompositeOperation='screen';lc.globalAlpha=.85;lc.drawImage(postGlow,0,0,W,H);lc.globalAlpha=1; // reflexos do verniz
+  lc.globalCompositeOperation='destination-in';lc.drawImage(postMask,0,0,W,H);
+  lc.globalCompositeOperation='source-over';
+  ctx.drawImage(layer,0,0);
+}
+// Logo no topo (sobre o fundo preto da foto, longe da mão)
+function drawPostLogo(ctx,W,H){
+  if(!(postLogo.complete&&postLogo.naturalWidth))return;
+  const r=W/POST_OUT_W,bw=POST_LOGO_W*r,bh=POST_LOGO_H*r,nw=postLogo.naturalWidth,nh=postLogo.naturalHeight,fit=Math.min(bw/nw,bh/nh);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(postLogo,W/2-nw*fit/2,H*POST_LOGO_CY-nh*fit/2,nw*fit,nh*fit);
+}
+let postRaf=0;
+function drawPostSlot(){if(postRaf)return;postRaf=requestAnimationFrame(()=>{postRaf=0;renderPostSlot();});} // agrupa redesenhos: no máximo um por quadro
+function renderPostSlot(){
+  const W=postView.width,H=postView.height;
+  if(!postAssetsReady()){postViewCtx.fillStyle='#111';postViewCtx.fillRect(0,0,W,H);return;}
+  composePost(postViewCtx,W,H);drawPostLogo(postViewCtx,W,H);
+}
+function syncPostZoom(){postRg.value=Math.log2(postZoom);postNum.value=postLast=postZoom.toFixed(2).replace('.',',');}
+function setPostZoom(z){postZoom=Math.round(clampPost(z,POST_MIN,POST_MAX)*100)/100;clampPostOffsets();syncPostZoom();drawPostSlot();}
+function movePost(dx,dy){if(!postImg)return;postOx+=dx*POST_STEP;postOy+=dy*POST_STEP;clampPostOffsets();drawPostSlot();}
+function refreshPost(){postPad.forEach(b=>b.disabled=!postImg);postDl.disabled=!(postImg&&postLogo.naturalWidth&&postAssetsReady());postClear.disabled=!postImg;syncPostZoom();drawPostSlot();}
+postRg.oninput=()=>setPostZoom(Math.pow(2,+postRg.value));
+postView.addEventListener('wheel',e=>{e.preventDefault();setPostZoom(postZoom*(e.deltaY<0?1.06:.94));},{passive:false});
+postNum.oninput=()=>{let [a='',...r]=postNum.value.replace('.',',').replace(/[^\d,]/g,'').split(',');if(r.length&&!a)a='0';let t=a.slice(0,1);if(r.length)t+=','+r.join('').slice(0,2);const [x,y='']=t.split(',');const lo=parseFloat(x+'.'+y.padEnd(2,'0')),hi=parseFloat(x+'.'+y.padEnd(2,'9'));if(t&&!((hi>=POST_MIN)&&(lo<=POST_MAX)))t=postLast;postNum.value=postLast=t;const v=parseFloat(t.replace(',','.'));if(v>=POST_MIN&&v<=POST_MAX){postZoom=Math.round(v*100)/100;clampPostOffsets();postRg.value=Math.log2(postZoom);drawPostSlot();}};
+postNum.onchange=()=>{const v=parseFloat(postNum.value.replace(',','.'));if(!isNaN(v))setPostZoom(v);else syncPostZoom();};
+postPad.forEach(b=>{const dx=+b.dataset.dx,dy=+b.dataset.dy;let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null;}};b.addEventListener('pointerdown',e=>{e.preventDefault();movePost(dx,dy);stop();timer=setInterval(()=>movePost(dx,dy),90);});['pointerup','pointerleave','pointercancel','blur'].forEach(ev=>b.addEventListener(ev,stop));b.addEventListener('click',e=>{if(e.detail===0)movePost(dx,dy);});});
+const loadPost=f=>{if(!f||!f.type.startsWith('image/'))return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{postImg=im;postBg=edgeColor(im);postNaturalW=im.naturalWidth;postNaturalH=im.naturalHeight;postZoom=1;postOx=postOy=0;refreshPost();URL.revokeObjectURL(u);};im.src=u;};
+postFile.onchange=()=>{loadPost(postFile.files[0]);postFile.value='';};
+postView.ondragover=e=>e.preventDefault();
+postView.ondrop=e=>{e.preventDefault();loadPost(e.dataTransfer.files[0]);};
+postClear.onclick=()=>{postImg=null;postNaturalW=postNaturalH=0;postZoom=1;postOx=postOy=0;refreshPost();};
+postLogoFile.onchange=()=>{const f=postLogoFile.files[0];if(!f||!f.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=e=>{const data=e.target.result,im=new Image();im.onload=()=>{postLogo=im;postLogoPreview.src=data;postLogoInfo.textContent=`Logo carregada: ${im.naturalWidth} × ${im.naturalHeight} px (${(im.naturalWidth/im.naturalHeight).toFixed(2)}:1). Ela entra no topo, sobre o fundo escuro da foto; área de 960 × 192 px, proporção 5:1.`;postLogoFile.value='';refreshPost();};im.src=data;};reader.readAsDataURL(f);};
+postLogoReset.onclick=()=>{postLogo=new Image();postLogo.onload=()=>{postLogoPreview.src=POST_LOGO_DEFAULT;postLogoInfo.textContent='A arte entra no botton da foto, em pé, com a luz da foto. Logo no topo, para fundo escuro (“Poké” em branco): 960 × 192 px, proporção 5:1.';refreshPost();};postLogo.src=POST_LOGO_DEFAULT;};
+
+postDl.onclick=async()=>{
+  if(!postImg||!postAssetsReady())return;const old=postDl.textContent;postDl.disabled=true;postDl.textContent='Preparando…';
+  setProgress('Preparando Post…',0);
+  const out=document.createElement('canvas');out.width=POST_OUT_W;out.height=POST_OUT_H;const octx=out.getContext('2d');
+  try{
+    await nextFrame();setProgress('Preparando canvas 1920 × 2400…',20);await nextFrame();
+    const expLayer=document.createElement('canvas');composePost(octx,POST_OUT_W,POST_OUT_H,expLayer);expLayer.width=expLayer.height=0;setProgress('Compondo a arte na foto…',55);await nextFrame();
+    drawPostLogo(octx,POST_OUT_W,POST_OUT_H);
+    setProgress('Comprimindo PNG…',78);const blob=await canvasPng(out);setProgress('PNG pronto…',90);setProgress('Finalizando Post…',96);await nextFrame();downloadBlob(blob,'pokebottons-post.png');saveHold=Math.max(saveHold,POST_SAVE_HOLD);await nextFrame();setProgress(saveMsg(blob),100);out.width=out.height=0;
+  }catch(e){console.error('Não foi possível gerar o post:',e);}finally{postDl.disabled=false;postDl.textContent=old;setTimeout(endProgress,saveHold);}
+};
+postLogo.onload=()=>{refreshPost();if(tab==='post')drawPostSlot();};postLogo.src=POST_LOGO_DEFAULT;
+refreshPost();
+
+/* ===== Abas ===== */
+function setTab(t){
+  tab=t;
+  $('p-pdf').hidden=t!=='pdf';$('p-img').hidden=t!=='img';$('p-post').hidden=t!=='post';
+  $('t-pdf').setAttribute('aria-selected',t==='pdf');$('t-img').setAttribute('aria-selected',t==='img');$('t-post').setAttribute('aria-selected',t==='post');
+  if(t==='img')redrawA();
+  if(t==='post')drawPostSlot();
+}
+$('t-pdf').onclick=()=>setTab('pdf');
+$('t-img').onclick=()=>setTab('img');
+$('t-post').onclick=()=>setTab('post');
+
+cards=[mk()];sheets=[{cards}];updateSheetsUI();build();refreshA();
+fontReady.then(()=>{build();redrawA();drawPostSlot();});
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+</script>
+</body>
+</html>
