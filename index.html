@@ -101,6 +101,7 @@ main{max-width:420px;margin:0 auto;padding:16px}
 .stage canvas{width:100%;max-width:280px;aspect-ratio:1;border-radius:50%}
 .zoom{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:.9rem}
 .zoom input{flex:1;min-width:0;accent-color:var(--accent)}
+.zstep{flex:none;width:30px;height:30px;padding:0;font-size:.9rem;touch-action:none;user-select:none}
 .zoom .num{flex:none;width:68px;font:inherit;color:var(--ink);padding:3px 6px;border:1px solid var(--line);border-radius:8px;text-align:right}
 .label-control{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:.9rem}
 .label-control input[type=text]{flex:1;min-width:0;font:inherit;color:var(--ink);padding:4px 7px;border:1px solid var(--line);border-radius:8px}
@@ -190,8 +191,10 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline
 <section class="card">
   <h2>Ajustar imagem</h2>
   <div class="stage"><canvas id="a-cv"></canvas></div>
-  <div class="zoom"><span>Zoom</span><input id="a-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte"><input id="a-num" type="text" class="num" inputmode="decimal" enterkeyhint="done" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><span>×</span></div>
-  <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois).</div>
+  <div class="zoom"><span>Zoom</span><input id="a-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input id="a-num" type="text" class="num" inputmode="decimal" enterkeyhint="done" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
+  <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
+  <label class="label-control"><input type="checkbox" id="a-guide" checked><span>Guia vermelha (37 mm)</span></label>
+  <div class="cor"><span>Cor do anel</span><input type="color" id="a-ring" value="#000000" aria-label="Seletor de cor do anel"><input type="text" id="a-ring-hex" class="num" value="#000000" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do anel em hexadecimal"></div>
   <div class="pad" aria-label="Mover a arte">
     <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima" disabled>▲</button>
     <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda" disabled>◀</button>
@@ -201,7 +204,7 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline
   <div class="hint">Cada toque move a arte 0,1 mm (segure para repetir). No computador, as setas do teclado também movem.</div>
   <div class="cor"><span>Cor do fundo</span><input type="color" id="a-color" value="#ffffff" aria-label="Seletor de cor do fundo"><input type="text" id="a-hex" class="num" value="#FFFFFF" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do fundo em hexadecimal"><button type="button" id="a-clear-bg" aria-label="Limpar fundo (voltar para branco)" disabled>Limpar</button></div>
   <div class="hint">A cor aparece onde a arte não cobre o círculo (zoom abaixo de 1,00 ou arte deslocada).</div>
-  <div class="hint">A linha vermelha (37 mm) é só um guia; a imagem baixada não tem essa linha nem o anel preto.</div>
+  <div class="hint">A linha vermelha (37 mm) é só um guia; a imagem baixada não tem essa linha nem o anel.</div>
   <div class="row">
     <label class="btn">Adicionar imagem<input type="file" id="a-file" accept="image/*"></label>
     <button type="button" id="a-clear" disabled>Limpar</button>
@@ -222,8 +225,8 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline
     <canvas id="post-cv" width="1920" height="2400" aria-label="Prévia do post: botton na foto"></canvas>
     <img id="post-logo" src="pokebottons-logo-escuro.png" alt="Logo PokéBottons" hidden>
   </div>
-  <div class="post-zoom"><span>Zoom</span><input id="post-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da foto"><input id="post-num" type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><span>×</span></div>
-  <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois).</div>
+  <div class="post-zoom"><span>Zoom</span><input id="post-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da foto"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input id="post-num" type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
+  <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
   <div class="post-pad" aria-label="Mover a foto">
     <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima" disabled>▲</button>
     <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda" disabled>◀</button>
@@ -260,6 +263,8 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline
 </div>
 
 <script>
+function holdRepeat(b,fn){let t=null;const stop=()=>{if(t){clearInterval(t);t=null;}};b.addEventListener('pointerdown',e=>{e.preventDefault();fn();stop();t=setInterval(fn,90);});['pointerup','pointerleave','pointercancel','blur'].forEach(ev=>b.addEventListener(ev,stop));b.addEventListener('click',e=>{if(e.detail===0)fn();});} // toque: 1 passo; segurando, repete a cada 90 ms
+let guidePdf=true,guideImg=true; // guia vermelha ligada por padrão em cada aba
 const S={outer:49,ringOut:43,ringIn:38,guide:37,pitch:50,x0:5,y0:5,cols:4,rows:5,max:20,pw:210,ph:297,label:'POKEBOTTONS'};
 let cards=[],uid=0,cur=0,sheets=[],sheetIndex=0;const inverted=true;
 const progressOverlay=document.getElementById('progress-overlay'),progressTitle=document.getElementById('progress-title'),progressFill=document.getElementById('progress-fill'),progressPercent=document.getElementById('progress-percent');
@@ -273,7 +278,7 @@ function canvasPng(cv){return new Promise((resolve,reject)=>cv.toBlob(b=>{if(!b)
 function blobDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();saveHold=Math.min(8000,1500+blob.size/1048576*80);setTimeout(()=>URL.revokeObjectURL(url),300000);}
 const list=document.getElementById('list');
-const mk=s=>({id:++uid,img:s?s.img:null,zoom:s?s.zoom:1,ox:s?s.ox:0,oy:s?s.oy:0,labelOn:s?s.labelOn!==false:true,label:s&&typeof s.label==='string'?s.label:S.label});
+const mk=s=>({id:++uid,img:s?s.img:null,zoom:s?s.zoom:1,ox:s?s.ox:0,oy:s?s.oy:0,labelOn:s?s.labelOn!==false:true,label:s&&typeof s.label==='string'?s.label:S.label,ring:s&&s.ring?s.ring:'#000000'});
 const sheetSelect=document.getElementById('sheet-select'),sheetAdd=document.getElementById('sheet-add'),sheetDel=document.getElementById('sheet-del');
 function syncSheet(){if(sheets[sheetIndex])sheets[sheetIndex].cards=cards;}
 function updateSheetsUI(){
@@ -299,11 +304,11 @@ function clamp(c){
   c.ox=Math.min(mx,Math.max(-mx,c.ox));c.oy=Math.min(my,Math.max(-my,c.oy));
 }
 
-function draw(cv,c,ppm,preview,showLabel=true){
+function draw(cv,c,ppm,preview,showLabel=true,showGuide=true){
   const n=Math.round(S.ringOut*ppm),m=n/2,ctx=cv.getContext('2d');
   cv.width=cv.height=n;
   if(!preview){ctx.fillStyle='#fff';ctx.fillRect(0,0,n,n);}
-  ctx.fillStyle='#000';ctx.beginPath();ctx.arc(m,m,S.ringOut/2*ppm,0,7);ctx.fill();
+  ctx.fillStyle=c.ring||'#000000';ctx.beginPath();ctx.arc(m,m,S.ringOut/2*ppm,0,7);ctx.fill();
   ctx.save();ctx.beginPath();ctx.arc(m,m,S.ringIn/2*ppm,0,7);ctx.clip();
   ctx.fillStyle=preview?(c.bg||'#fff'):'#fff';ctx.fillRect(0,0,n,n);
   if(c.img){
@@ -325,9 +330,8 @@ function draw(cv,c,ppm,preview,showLabel=true){
       ctx.fillText(ch,0,0);ctx.restore();
     });
   }
-  if(preview){ // guia de corte (37 mm): só na tela, nunca no PDF
+  if(preview&&showGuide){ // guia de corte (37 mm): só na tela, nunca no PDF
     ctx.beginPath();ctx.arc(m,m,S.guide/2*ppm,0,7);
-    ctx.lineWidth=0.6*ppm;ctx.strokeStyle='#fff';ctx.stroke();
     ctx.lineWidth=0.3*ppm;ctx.strokeStyle='#d7263d';ctx.stroke();
   }
 }
@@ -339,9 +343,11 @@ function build(){
     const el=document.createElement('section');el.className='card';
     el.innerHTML=`<h2>Botton ${cards.length-i} de ${cards.length}</h2>
       <div class="stage"><canvas></canvas></div>
-      <div class="zoom"><span>Zoom</span><input type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte ${cards.length-i}"><input type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><span>×</span></div>
-      <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois).</div>
+      <div class="zoom"><span>Zoom</span><input type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte ${cards.length-i}"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
+      <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
       <label class="label-control"><input type="checkbox" class="label-toggle"><span>Texto</span><input type="text" class="label-text" maxlength="51" autocomplete="off" aria-label="Texto do anel, máximo de 51 caracteres"><span class="label-count">0/51</span></label>
+      <label class="label-control"><input type="checkbox" class="guide-toggle"><span>Guia vermelha (37 mm)</span></label>
+      <div class="cor"><span>Cor do anel</span><input type="color" class="ring-color" value="#000000" aria-label="Seletor de cor do anel"><input type="text" class="num ring-hex" value="#000000" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do anel em hexadecimal"></div>
       <div class="pad pdf-pad" aria-label="Mover a arte">
         <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima">▲</button>
         <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda">◀</button>
@@ -356,11 +362,18 @@ function build(){
         <button type="button" data-a="del">Remover</button>
       </div>`;
     const cv=el.querySelector('canvas'),rg=el.querySelector('input[type=range]'),fi=el.querySelector('input[type=file]'),pdfPad=[...el.querySelectorAll('.pdf-pad button')];
-    const redraw=()=>draw(cv,c,10,true);
+    const redraw=()=>draw(cv,c,10,true,true,guidePdf);
     const num=el.querySelector('.num');
     const labelToggle=el.querySelector('.label-toggle'),labelText=el.querySelector('.label-text'),labelCount=el.querySelector('.label-count');
     const syncLabel=()=>{labelToggle.checked=c.labelOn!==false;labelText.value=c.label??S.label;labelCount.textContent=`${[...labelText.value].length}/51`;};
     syncLabel();
+    const guideToggle=el.querySelector('.guide-toggle');guideToggle.checked=guidePdf;
+    guideToggle.onchange=()=>{guidePdf=guideToggle.checked;redraw();};
+    const ringC=el.querySelector('.ring-color'),ringH=el.querySelector('.ring-hex');
+    ringC.value=c.ring||'#000000';ringH.value=ringC.value.toUpperCase();
+    ringC.oninput=()=>{c.ring=ringC.value;ringH.value=c.ring.toUpperCase();redraw();};
+    ringH.oninput=()=>{ringH.value=ringH.value.replace(/[^#0-9a-fA-F]/g,'');const h=normHex(ringH.value);if(h){c.ring=h;ringC.value=h;redraw();}};
+    ringH.onchange=()=>{ringH.value=(c.ring||'#000000').toUpperCase();};
     labelToggle.onchange=()=>{c.labelOn=labelToggle.checked;redraw();};
     labelText.oninput=()=>{c.label=[...labelText.value].slice(0,51).join('');labelText.value=c.label;labelCount.textContent=`${[...c.label].length}/51`;redraw();};
     let last='';const sync=()=>{rg.value=Math.log2(c.zoom);num.value=last=c.zoom.toFixed(2).replace('.',',');pdfPad.forEach(b=>b.disabled=!c.img);};
@@ -371,6 +384,7 @@ function build(){
     num.onchange=()=>{const v=parseFloat(num.value.replace(',','.'));if(!isNaN(v))c.zoom=Math.min(4,Math.max(0.25,Math.round(v*100)/100));clamp(c);sync();redraw();};
     const load=f=>{if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{c.img=im;c.zoom=1;c.ox=c.oy=0;sync();redraw();};im.src=URL.createObjectURL(f);};
     fi.onchange=()=>load(fi.files[0]);
+    el.querySelectorAll('.zstep').forEach(b=>{const d=+b.dataset.zd*0.01;holdRepeat(b,()=>{c.zoom=Math.round(Math.min(4,Math.max(0.25,c.zoom+d))*100)/100;clamp(c);sync();redraw();});});
     cv.ondragover=e=>e.preventDefault();
     cv.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0]);};
     cv.addEventListener('wheel',e=>{e.preventDefault();c.zoom=Math.min(4,Math.max(.25,Math.round(c.zoom*(e.deltaY<0?1.06:.94)*100)/100));clamp(c);sync();redraw();},{passive:false});
@@ -428,7 +442,7 @@ document.addEventListener('keydown',e=>{
 
 /* ===== Aba "Ajustar IMG" (uma imagem por vez) ===== */
 const MINZ=0.25,MAXZ=4,STEP=0.1;
-const adj={img:null,zoom:1,ox:0,oy:0,bg:'#ffffff'};
+const adj={img:null,zoom:1,ox:0,oy:0,bg:'#ffffff',ring:'#000000'};
 const $=id=>document.getElementById(id);
 const aCv=$('a-cv'),aRg=$('a-rg'),aNum=$('a-num'),aColor=$('a-color'),aHex=$('a-hex'),aFile=$('a-file'),aClear=$('a-clear'),aClearBg=$('a-clear-bg'),aDl=$('a-dl');
 const pad=[...document.querySelectorAll('.pad button')];
@@ -441,7 +455,9 @@ function clampAdj(c){
   c.ox=Math.round(Math.min(mx,Math.max(-mx,c.ox))*100)/100;
   c.oy=Math.round(Math.min(my,Math.max(-my,c.oy))*100)/100;
 }
-const redrawA=()=>draw(aCv,adj,10,true,false);
+const redrawA=()=>draw(aCv,adj,10,true,false,guideImg);
+const aGuide=document.getElementById('a-guide');
+aGuide.onchange=()=>{guideImg=aGuide.checked;redrawA();};
 let aLast='';
 const aSync=()=>{aRg.value=Math.log2(adj.zoom);aNum.value=aLast=adj.zoom.toFixed(2).replace('.',',');};
 const updClear=()=>{aClear.disabled=!adj.img;aClearBg.disabled=adj.bg==='#ffffff';};
@@ -465,6 +481,7 @@ aNum.oninput=()=>{
 };
 aNum.onchange=()=>{const v=parseFloat(aNum.value.replace(',','.'));if(!isNaN(v))setZ(v);else aSync();};
 aNum.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();aNum.blur();}};
+document.querySelectorAll('#p-img .zstep').forEach(b=>{const d=+b.dataset.zd*0.01;holdRepeat(b,()=>setZ(adj.zoom+d));});
 aCv.addEventListener('wheel',e=>{e.preventDefault();setZ(adj.zoom*(e.deltaY<0?1.06:.94));},{passive:false});
 
 pad.forEach(b=>{
@@ -482,6 +499,10 @@ aHex.oninput=()=>{
   const h=normHex(aHex.value);if(h){adj.bg=h;aColor.value=h;updClear();redrawA();}
 };
 aHex.onchange=()=>{aHex.value=adj.bg.toUpperCase();};
+const aRing=$('a-ring'),aRingHex=$('a-ring-hex');
+aRing.oninput=()=>{adj.ring=aRing.value;aRingHex.value=adj.ring.toUpperCase();redrawA();};
+aRingHex.oninput=()=>{aRingHex.value=aRingHex.value.replace(/[^#0-9a-fA-F]/g,'');const h=normHex(aRingHex.value);if(h){adj.ring=h;aRing.value=h;redrawA();}};
+aRingHex.onchange=()=>{aRingHex.value=adj.ring.toUpperCase();};
 
 const loadA=f=>{
   if(!f||!f.type.startsWith('image/'))return;
@@ -596,6 +617,7 @@ function setPostZoom(z){postZoom=Math.round(clampPost(z,POST_MIN,POST_MAX)*100)/
 function movePost(dx,dy){if(!postImg)return;postOx+=dx*POST_STEP;postOy+=dy*POST_STEP;clampPostOffsets();drawPostSlot();}
 function refreshPost(){postPad.forEach(b=>b.disabled=!postImg);postDl.disabled=!(postImg&&postLogo.naturalWidth&&postAssetsReady());postClear.disabled=!postImg;syncPostZoom();drawPostSlot();}
 postRg.oninput=()=>setPostZoom(Math.pow(2,+postRg.value));
+document.querySelectorAll('.post-zoom .zstep').forEach(b=>{const d=+b.dataset.zd*0.01;holdRepeat(b,()=>setPostZoom(postZoom+d));});
 postView.addEventListener('wheel',e=>{e.preventDefault();setPostZoom(postZoom*(e.deltaY<0?1.06:.94));},{passive:false});
 postNum.oninput=()=>{let [a='',...r]=postNum.value.replace('.',',').replace(/[^\d,]/g,'').split(',');if(r.length&&!a)a='0';let t=a.slice(0,1);if(r.length)t+=','+r.join('').slice(0,2);const [x,y='']=t.split(',');const lo=parseFloat(x+'.'+y.padEnd(2,'0')),hi=parseFloat(x+'.'+y.padEnd(2,'9'));if(t&&!((hi>=POST_MIN)&&(lo<=POST_MAX)))t=postLast;postNum.value=postLast=t;const v=parseFloat(t.replace(',','.'));if(v>=POST_MIN&&v<=POST_MAX){postZoom=Math.round(v*100)/100;clampPostOffsets();postRg.value=Math.log2(postZoom);drawPostSlot();}};
 postNum.onchange=()=>{const v=parseFloat(postNum.value.replace(',','.'));if(!isNaN(v))setPostZoom(v);else syncPostZoom();};

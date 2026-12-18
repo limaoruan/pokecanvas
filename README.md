@@ -27,8 +27,10 @@ Monta a folha A4 de impressão das artes e gera o PDF.
 - Mostra **um botton por vez**, com o contador "Botton N de M".
 - Grade de **4 colunas × 5 linhas**, até **20 bottons por folha**. O botão **+** cria uma nova folha e o **−** remove a folha ativa (a última não pode ser removida). O PDF sai com todas as folhas, uma por página A4.
 - Botões do card: **Escolher arte** (ou arraste a imagem sobre a prévia), **Copiar**, **Novo botton** e **Remover**. No computador, as teclas ← e → também navegam.
-- **Zoom** de 0,25 a 4,00 (slider em escala logarítmica, roda do mouse e campo digitável, 2 casas decimais, com vírgula). Em 1,00 a arte cobre exatamente o círculo de 38 mm; abaixo disso, as áreas descobertas ficam brancas.
+- **Zoom** de 0,25 a 4,00 (slider em escala logarítmica, roda do mouse e campo digitável, 2 casas decimais, com vírgula; as setas ◀ ▶ ao lado do campo tiram ou põem 0,01 e, segurando, repetem). Em 1,00 a arte cobre exatamente o círculo de 38 mm; abaixo disso, as áreas descobertas ficam brancas.
 - **Posição** por 4 setas: 0,1 mm por toque, segurando repete.
+- **Guia vermelha (37 mm)**: caixa para ligar/desligar a guia na prévia (vem ligada; vale para todos os bottons e não afeta o PDF).
+- **Cor do anel**: seletor de cor e campo hexadecimal (`#RGB` ou `#RRGGBB`); vem preto (`#000000`). É por botton (o **Copiar** leva a cor junto) e vale também no PDF.
 - **Texto do anel**: caixa para ligar/desligar e editar o texto (até 51 caracteres; o padrão é `POKEBOTTONS`). O texto sai sempre invertido (de cabeça para baixo), como no PDF original.
 - A numeração segue a ordem de criação: o botton novo ou copiado entra como o primeiro da lista no site. No **PDF a ordem é crescente**: o botton 1 fica no canto superior esquerdo.
 - Arquivo gerado: `PokéCanvas_AAAAMMDD_HHMMSS.pdf`.
@@ -37,8 +39,8 @@ Monta a folha A4 de impressão das artes e gera o PDF.
 
 Ajusta **uma** imagem e baixa em PNG, pronta para entrar na aba Gerar PDF.
 
-- Mesmo visual da primeira aba (anel, texto invertido e guia vermelha de 37 mm, só na prévia).
-- Zoom de 0,25 a 4,00 e 4 setas de posição (0,1 mm por toque; no computador, as setas do teclado também movem).
+- Mesmo visual da primeira aba (anel, texto invertido e guia vermelha de 37 mm, só na prévia). A guia pode ser ligada ou desligada na caixa **Guia vermelha (37 mm)** (vem ligada). A **Cor do anel** (seletor e hexadecimal, padrão preto) só muda a prévia, porque o PNG baixado não leva o anel.
+- Zoom de 0,25 a 4,00 (com as setas ◀ ▶ de 0,01 ao lado do campo) e 4 setas de posição (0,1 mm por toque; no computador, as setas do teclado também movem).
 - **Cor do fundo**: seletor de cor e campo hexadecimal (`#RGB` ou `#RRGGBB`). Aparece onde a arte não cobre o círculo.
 - **Limpar** (ao lado de *Adicionar imagem*): tira só a imagem e volta zoom e posição ao padrão; a cor do fundo é mantida.
 - **Limpar** (ao lado da cor do fundo): volta o fundo para branco (`#FFFFFF`), sem mexer na imagem.
@@ -50,7 +52,7 @@ Cria o post de Instagram com a arte sobre uma **foto real** do botton na mão (a
 
 - Saída em PNG **1920 × 2400 px** (proporção 4:5), nome `pokebottons-post.png`.
 - A arte entra exatamente na face do botton, sem girar, com a luz, as sombras e os reflexos da foto.
-- Zoom de 0,25 a 4,00 e 4 setas de posição (0,1 mm por toque).
+- Zoom de 0,25 a 4,00 (com as setas ◀ ▶ de 0,01 ao lado do campo) e 4 setas de posição (0,1 mm por toque).
 - Logo no topo da foto: a padrão (versão para fundo escuro, "Poké" em branco) ou outra enviada em **Trocar logo**; **Limpar** volta para a logo padrão.
 
 ## Medidas
@@ -177,7 +179,7 @@ Anexe o zip do projeto (ou o `index.html` e o `sw.js`) e este `README.md`.
 - `draw(canvas, card, ppm, preview)`: desenha o anel, a arte (recorte circular), o texto curvo e, **só em preview**, a guia de 37 mm. O PDF chama `draw(..., false)`. Aceita `c.bg` (cor de fundo opcional).
 - `clamp(card)`: mantém a arte válida; `build()`: renderiza o card atual (`cur`), botões, zoom e eventos; `okPrefix()` e `okZoomPrefix()`: bloqueiam valores fora do intervalo na digitação do zoom.
 - Exportação do PDF: `[...cards].reverse()` → posição x/y na grade → `addImage` + círculo de 49 mm em vetor (linha de 0,25 mm). Os bottons são processados em sequência, com progresso e cedendo o controle ao navegador entre os itens.
-- Estado: `cards[]` (`img`, `zoom`, `ox`, `oy`, texto do anel), `cur`, folhas.
+- Estado: `cards[]` (`img`, `zoom`, `ox`, `oy`, texto do anel, `ring`), `cur`, folhas.
 - **Aba Ajustar IMG:** objeto `adj`, `clampAdj`, `moveAdj`, `setZ`, `loadA`; `setTab()` troca as abas.
 - **Aba Postar BTN:** `composePost()` e `POST_PHOTO` (elipse da silhueta na foto: centro (549,53; 757,78), eixos 662,49 × 672,33 px, inclinação 143,82°). Ordem de composição: foto → camada (fundo branco, arte, *multiply* com a sombra, *screen* com o brilho, `destination-in` com a máscara) → logo no topo (centro em 12,5% da altura, 960 × 192 px em 1920 de largura). A arte é deformada só pela perspectiva (~2,7%) e não gira.
 - **Exportação e download:** PNG com `canvas.toBlob()`; overlay única de progresso; a fonte Baloo 2 é carregada uma vez e reutilizada. `downloadBlob()` mantém a mensagem "Salvando arquivo…" por um tempo proporcional ao tamanho do arquivo (a aba Postar BTN usa no mínimo `POST_SAVE_HOLD`, hoje 7 s).
