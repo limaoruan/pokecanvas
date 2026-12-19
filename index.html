@@ -493,7 +493,7 @@ document.getElementById('pdf').onclick=async e=>{
   const btn=e.currentTarget;btn.disabled=true;btn.textContent='Gerando…';setProgress('Preparando PDF…',0);
   try{
     await nextFrame();setProgress('Carregando fonte…',8);await fontReady;setProgress('Fonte carregada…',12);
-    const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+    const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',compress:true});
     const gw=S.cols*S.outer+(S.cols-1)*(S.pitch-S.outer),gh=S.rows*S.outer+(S.rows-1)*(S.pitch-S.outer);
     const x0=S.x0,y0=S.y0,off=(S.outer-S.ringOut)/2,tmp=document.createElement('canvas');
     const ppm=1920/S.ringIn;
@@ -503,7 +503,7 @@ document.getElementById('pdf').onclick=async e=>{
       for(let j=sheet.cards.length-1,i=0;j>=0;j--,i++){
         const c=sheet.cards[j],x=x0+(i%S.cols)*S.pitch,y=y0+Math.floor(i/S.cols)*S.pitch;
         draw(tmp,c,ppm,false);
-        doc.addImage(await blobDataURL(await canvasPng(tmp)),'PNG',x+off,y+off,S.ringOut,S.ringOut);
+        doc.addImage(await blobDataURL(await canvasPng(tmp)),'PNG',x+off,y+off,S.ringOut,S.ringOut,undefined,'FAST');
         doc.setDrawColor(0);doc.setLineWidth(0.25);doc.circle(x+S.outer/2,y+S.outer/2,S.outer/2,'S');
         done++;setProgress(`Processando botton ${done} de ${total}…`,12+done/total*73);await nextFrame();
       }
@@ -514,7 +514,8 @@ document.getElementById('pdf').onclick=async e=>{
     const pdfBlob=doc.output('blob'),pdfName=`PokéCanvas_${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}_${p(t.getHours())}${p(t.getMinutes())}${p(t.getSeconds())}.pdf`;
     downloadBlob(pdfBlob,pdfName);
     setProgress(saveMsg(pdfBlob),100);await nextFrame();tmp.width=tmp.height=0;
-  }finally{btn.disabled=false;btn.textContent='Gerar PDF';setTimeout(endProgress,saveHold);}
+  }catch(err){console.error(err);setTimeout(()=>alert('Não foi possível gerar o PDF: '+((err&&err.message)||err)+'\nTente gerar menos bottons por vez (uma folha de cada vez).'),50);}
+  finally{btn.disabled=false;btn.textContent='Gerar PDF';setTimeout(endProgress,saveHold);}
 };
 
 let tab='pdf';
