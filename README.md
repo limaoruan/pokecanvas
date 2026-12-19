@@ -4,7 +4,7 @@ Ferramentas para preparar as artes dos bottons de **37 mm (3,7 cm)** da PokéBot
 
 Tudo roda **no navegador do próprio aparelho**: as imagens não são enviadas para nenhum servidor. É um único `index.html` (HTML, CSS e JavaScript puros), instalável como app (PWA) e com funcionamento offline.
 
-**Versão do site:** 1.0 · **Licença:** [CC BY-SA 4.0](LICENSE.md) · **Autor:** [Ruan Oliveira Lima](https://www.instagram.com/limaoruan)
+**Versão do site:** 1.1 · **Licença:** [CC BY-SA 4.0](LICENSE.md) · **Autor:** [Ruan Oliveira Lima](https://www.instagram.com/limaoruan)
 
 ## Sumário
 
@@ -12,6 +12,7 @@ Tudo roda **no navegador do próprio aparelho**: as imagens não são enviadas p
 - [Medidas](#medidas)
 - [Instalação](#instalação)
 - [Instalar como app e usar offline](#instalar-como-app-e-usar-offline)
+- [Salvamento automático](#salvamento-automático)
 - [Arquivos do projeto](#arquivos-do-projeto)
 - [Atualizando o site (versão do cache)](#atualizando-o-site-versão-do-cache)
 - [SEO e compartilhamento](#seo-e-compartilhamento)
@@ -26,7 +27,8 @@ Monta a folha A4 de impressão das artes e gera o PDF.
 
 - Mostra **um botton por vez**, com o contador "Botton N de M".
 - Grade de **4 colunas × 5 linhas**, até **20 bottons por folha**. O botão **+** cria uma nova folha e o **−** remove a folha ativa (a última não pode ser removida). O PDF sai com todas as folhas, uma por página A4.
-- Botões do card: **Escolher arte** (ou arraste a imagem sobre a prévia), **Copiar**, **Novo botton** e **Remover**. No computador, as teclas ← e → também navegam.
+- Abaixo da prévia, o card tem 4 subabas (a escolhida é lembrada ao trocar de botton): **Arte** (setas ‹ › para passar os bottons e os 4 botões em grade 2×2), **Zoom** (slider, campo e setas de 0,01), **Mover** (as setas de posição) e **Etc** (texto do anel, guia vermelha e cor do anel).
+- Botões da subaba Arte: **Escolher arte** (ou arraste a imagem sobre a prévia), **Copiar**, **Novo botton** e **Remover**. No computador, as teclas ← e → também navegam.
 - **Zoom** de 0,25 a 4,00 (slider em escala logarítmica, roda do mouse e campo digitável, 2 casas decimais, com vírgula; as setas ◀ ▶ ao lado do campo tiram ou põem 0,01 e, segurando, repetem). Em 1,00 a arte cobre exatamente o círculo de 38 mm; abaixo disso, as áreas descobertas ficam brancas.
 - **Posição** por 4 setas: 0,1 mm por toque, segurando repete.
 - **Guia vermelha (37 mm)**: caixa para ligar/desligar a guia na prévia (vem ligada; vale para todos os bottons e não afeta o PDF).
@@ -39,9 +41,11 @@ Monta a folha A4 de impressão das artes e gera o PDF.
 
 Ajusta **uma** imagem e baixa em PNG, pronta para entrar na aba Gerar PDF.
 
+Subabas abaixo da prévia: **Arte** (Adicionar imagem e Limpar), **Zoom**, **Mover** (setas de posição) e **Etc** (guia vermelha, cor do anel e cor do fundo).
+
 - Mesmo visual da primeira aba (anel, texto invertido e guia vermelha de 37 mm, só na prévia). A guia pode ser ligada ou desligada na caixa **Guia vermelha (37 mm)** (vem ligada). A **Cor do anel** (seletor e hexadecimal, padrão preto) só muda a prévia, porque o PNG baixado não leva o anel.
 - Zoom de 0,25 a 4,00 (com as setas ◀ ▶ de 0,01 ao lado do campo) e 4 setas de posição (0,1 mm por toque; no computador, as setas do teclado também movem).
-- **Cor do fundo**: seletor de cor e campo hexadecimal (`#RGB` ou `#RRGGBB`). Aparece onde a arte não cobre o círculo.
+- **Cor do fundo**: seletor de cor e campo hexadecimal (`#RGB` ou `#RRGGBB`). Aparece onde a arte não cobre o círculo. O botão **conta-gotas**, ao lado do seletor, liga o modo de pegar cor: um toque na imagem (dentro do círculo) copia a cor daquele pixel para o fundo e desliga o modo. A **Cor do anel** tem o mesmo conta-gotas (também na aba Gerar PDF, por botton).
 - **Limpar** (ao lado de *Adicionar imagem*): tira só a imagem e volta zoom e posição ao padrão; a cor do fundo é mantida.
 - **Limpar** (ao lado da cor do fundo): volta o fundo para branco (`#FFFFFF`), sem mexer na imagem.
 - **Baixar imagem**: PNG quadrado de 38 × 38 mm, em **1920 × 1920 px**, só com a área da arte e a cor do fundo (sem anel, sem texto e sem guia). Nome: `PokéCanvas_IMG_AAAAMMDD_HHMMSS.png`.
@@ -49,6 +53,8 @@ Ajusta **uma** imagem e baixa em PNG, pronta para entrar na aba Gerar PDF.
 ### 3. Postar BTN
 
 Cria o post de Instagram com a arte sobre uma **foto real** do botton na mão (antigo PokéPost).
+
+Subabas abaixo da prévia: **Arte** (Adicionar imagem e Limpar), **Zoom**, **Mover** (setas de posição) e **Etc** (Trocar logo e Limpar logo).
 
 - Saída em PNG **1920 × 2400 px** (proporção 4:5), nome `pokebottons-post.png`.
 - A arte entra exatamente na face do botton, sem girar, com a luz, as sombras e os reflexos da foto.
@@ -116,6 +122,19 @@ O site é um **PWA**: pode ser instalado e funciona sem internet depois da prime
 
 Para ver uma atualização no app instalado, feche-o e abra de novo. A página sempre tenta a internet primeiro; sem conexão, usa o que está guardado.
 
+## Salvamento automático
+
+As artes e os ajustes ficam salvos **neste aparelho**, no navegador (IndexedDB). Ao fechar e abrir o site ou o app instalado, tudo volta como estava. Nada é enviado para a internet.
+
+- **O que é salvo:**
+  - Gerar PDF: todas as folhas e bottons (arte, zoom, posição, texto e cor do anel) e a folha e o botton que estavam abertos.
+  - Ajustar IMG: a imagem, zoom, posição, cor do fundo e cor do anel.
+  - Postar BTN: a arte, zoom, posição e a logo personalizada.
+- **Quando salva:** sozinho, cerca de 1 segundo depois de qualquer mudança, e também ao sair da página ou trocar de app. Não há botão de salvar.
+- **Apagar:** o link **Apagar dados salvos**, no rodapé, apaga tudo deste aparelho (pede confirmação).
+- **Limites:** cada navegador/aparelho guarda o seu; o espaço é o do navegador (artes muito pesadas e muitas folhas ocupam espaço). Se não der para salvar (sem espaço ou navegação privada), o rodapé avisa. Limpar os dados do site nas configurações do navegador também apaga as artes salvas.
+- O site pede ao navegador para não apagar esses dados sozinho (`navigator.storage.persist()`).
+
 ## Arquivos do projeto
 
 Todos ficam na mesma pasta.
@@ -128,7 +147,8 @@ Todos ficam na mesma pasta.
 | `pokecanvas-logo.png` | Logo do topo do site |
 | `pokecanvas-og-image.png` | Imagem de compartilhamento (1200 × 630 px) usada na prévia em WhatsApp, redes sociais e buscas |
 | `sitemap.xml` | Mapa do site para os buscadores |
-| `pokecanvas-favicon.png`, `pokecanvas-icon-192.png`, `pokecanvas-icon-512.png` | Favicon e ícones do app |
+| `pokecanvas-favicon.png` | Favicon (usa a logo grande, que ocupa a imagem toda) |
+| `pokecanvas-icon-192.png`, `pokecanvas-icon-512.png` | Ícone do app instalado (PWA) e `apple-touch-icon`. Usam a logo **menor**, com margem em volta e fundo branco opaco, para não ser cortada pela máscara arredondada do Android nem ficar com fundo preto no iPhone |
 | `pokebottons-logo.png` | Logo original da PokéBottons |
 | `pokebottons-logo-escuro.png` | Logo para fundo escuro (1920 × 384 px), padrão da aba Postar BTN |
 | `pokebottons-foto.jpg` | Foto-base do botton na mão, recortada em 4:5 (1086 × 1357 px) |
@@ -141,7 +161,7 @@ Todos ficam na mesma pasta.
 
 ## Atualizando o site (versão do cache)
 
-A cada mudança em qualquer arquivo do site (`index.html`, imagens, manifest etc.) é preciso **aumentar a `VERSION`** no começo do `sw.js`. Sem isso, o celular pode continuar com os arquivos antigos. Mudanças só na documentação (`README.md`, `LICENSE.md`) não precisam.
+A cada mudança em qualquer arquivo do site (`index.html`, imagens, manifest etc.) é preciso **aumentar a `VERSION`** no começo do `sw.js` **e atualizar a data e a hora** em `sitemap.xml` (veja abaixo). Sem isso, o celular pode continuar com os arquivos antigos. Mudanças só na documentação (`README.md`, `LICENSE.md`) não precisam.
 
 O padrão é `[versão do site].[mudança]`:
 
@@ -153,6 +173,21 @@ O padrão é `[versão do site].[mudança]`:
 | `1.1.1`, `1.1.2`, `1.1.3` … | a cada mudança dentro da versão 1.1 |
 
 Ao trabalhar neste projeto com o Claude, esse aumento é **automático**: a cada arquivo do site alterado, o Claude já aumenta a `VERSION` na mesma entrega, sem ser pedido, e informa qual é a nova versão.
+
+### Data e hora da modificação (`sitemap.xml`)
+
+A data de modificação do site fica no `<lastmod>` do `sitemap.xml`. Ela funciona **igual à versão do cache**: depois de **toda mudança** em arquivo do site, atualize o `<lastmod>` com a **data e a hora** em que a mudança foi feita, no formato:
+
+```
+AAAA-MM-DDTHH:MM:SS-03:00
+```
+
+Exemplo: `2026-12-18T23:35:00-03:00` (18/12/2026, 23h35, horário de Brasília, UTC−3; use o horário real de quando você publicar).
+
+- **Quando atualizar:** sempre que a `VERSION` do `sw.js` subir, ou seja, a cada mudança em `index.html`, imagens, manifest, `sw.js` etc. Mudanças só na documentação (`README.md`, `LICENSE.md`) não precisam.
+- **Por quê:** o Google usa essa data para saber que o site mudou e rever a página; uma data velha atrasa isso.
+- **Não vai para o cache:** o `sitemap.xml` não está na lista do `sw.js`, então mexer só nele não exige subir a `VERSION`.
+- Com o Claude, isso também é **automático**: a cada entrega com arquivo do site alterado, o Claude atualiza o `<lastmod>` com a data e a hora atuais e informa o valor novo, junto com a nova `VERSION`.
 
 ## SEO e compartilhamento
 
@@ -179,7 +214,8 @@ Anexe o zip do projeto (ou o `index.html` e o `sw.js`) e este `README.md`.
 - `draw(canvas, card, ppm, preview)`: desenha o anel, a arte (recorte circular), o texto curvo e, **só em preview**, a guia de 37 mm. O PDF chama `draw(..., false)`. Aceita `c.bg` (cor de fundo opcional).
 - `clamp(card)`: mantém a arte válida; `build()`: renderiza o card atual (`cur`), botões, zoom e eventos; `okPrefix()` e `okZoomPrefix()`: bloqueiam valores fora do intervalo na digitação do zoom.
 - Exportação do PDF: `[...cards].reverse()` → posição x/y na grade → `addImage` + círculo de 49 mm em vetor (linha de 0,25 mm). Os bottons são processados em sequência, com progresso e cedendo o controle ao navegador entre os itens.
-- Estado: `cards[]` (`img`, `zoom`, `ox`, `oy`, texto do anel, `ring`), `cur`, folhas.
+- Estado: `cards[]` (`img`, `blob`, `bid`, `zoom`, `ox`, `oy`, texto do anel, `ring`), `cur`, folhas.
+- **Salvamento:** banco `pokecanvas` (IndexedDB) com `meta/state` (JSON leve: números e ids) e `blobs/<id>` (arquivo original de cada arte, gravado uma vez). Cada imagem carregada guarda `blob` e `bid` (`newBid()`). `persistTick()` roda a cada 1 s (e em `visibilitychange`/`pagehide`), compara o JSON com o último salvo e grava só o que mudou; apaga blobs que ninguém usa mais. `restoreState()` lê tudo ao abrir; `pReady` só liga depois da leitura, para nunca sobrescrever o que está salvo.
 - **Aba Ajustar IMG:** objeto `adj`, `clampAdj`, `moveAdj`, `setZ`, `loadA`; `setTab()` troca as abas.
 - **Aba Postar BTN:** `composePost()` e `POST_PHOTO` (elipse da silhueta na foto: centro (549,53; 757,78), eixos 662,49 × 672,33 px, inclinação 143,82°). Ordem de composição: foto → camada (fundo branco, arte, *multiply* com a sombra, *screen* com o brilho, `destination-in` com a máscara) → logo no topo (centro em 12,5% da altura, 960 × 192 px em 1920 de largura). A arte é deformada só pela perspectiva (~2,7%) e não gira.
 - **Exportação e download:** PNG com `canvas.toBlob()`; overlay única de progresso; a fonte Baloo 2 é carregada uma vez e reutilizada. `downloadBlob()` mantém a mensagem "Salvando arquivo…" por um tempo proporcional ao tamanho do arquivo (a aba Postar BTN usa no mínimo `POST_SAVE_HOLD`, hoje 7 s).

@@ -5,7 +5,7 @@
 //   1.0.0 → site na versão 1.0, sem mudanças
 //   1.0.1, 1.0.2, … → mudanças dentro da versão 1.0
 //   1.1.0 → mudou de versão: o último número volta a zero e recomeça (1.1.1, 1.1.2, …)
-const VERSION = '1.0.5';
+const VERSION = '1.1.1';
 const CACHE = 'pokecanvas-' + VERSION;
 
 // Arquivos do próprio site, guardados na instalação.

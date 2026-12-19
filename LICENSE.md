@@ -1,7 +1,7 @@
 # Licença — PokéCanvas
 
 **Projeto:** PokéCanvas
-**Versão do projeto:** 1.0
+**Versão do projeto:** 1.1
 **Autor:** Ruan Oliveira Lima ([Instagram](https://www.instagram.com/limaoruan))
 **Ano:** 2026
 **Repositório:** <https://github.com/limaoruan/pokecanvas>

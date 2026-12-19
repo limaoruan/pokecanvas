@@ -112,6 +112,10 @@ main{max-width:420px;margin:0 auto;padding:16px}
 input[type=file]{display:none}
 .hint{color:var(--mute);font-size:.85rem}
 #post-logo-info{min-height:4.2em} /* reserva 3 linhas (3 × line-height 1,4) para o texto não mudar a altura do card */
+.subtabs{display:flex;gap:6px}
+.subtabs button{flex:1;padding:6px 8px;font-weight:600;line-height:1.4}
+.subtabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.subpanel{display:flex;flex-direction:column;gap:8px}
 .tabs{max-width:1100px;margin:0 auto;padding:8px 16px 0;display:flex;gap:6px}
 .tabs button{border-radius:10px 10px 0 0;border-bottom:none;padding:6px 18px;font-weight:600;white-space:nowrap;line-height:1.4}
 .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -121,6 +125,9 @@ input[type=file]{display:none}
 .pad .up{grid-column:2;grid-row:1}.pad .lf{grid-column:1;grid-row:2}.pad .rt{grid-column:3;grid-row:2}.pad .dn{grid-column:2;grid-row:3}
 .cor{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:.9rem}
 .cor input[type=color]{flex:none;width:44px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+.cor .pick{flex:none;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.cor .pick[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+canvas.picking{cursor:crosshair}
 .cor .num{flex:none;width:92px;font:inherit;color:var(--ink);padding:3px 6px;border:1px solid var(--line);border-radius:8px;text-transform:uppercase}
 .post-main{max-width:420px;margin:0 auto;padding:16px}
 .post-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;container-type:inline-size}
@@ -152,6 +159,7 @@ input[type=file]{display:none}
 footer{max-width:1100px;margin:24px auto 0;padding:18px 16px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;text-align:center}
 footer p{margin:0;line-height:1.15}
 footer a{color:inherit;text-decoration:none;font-weight:600}
+footer .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer;border-radius:0}
 footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline}
 @media(max-width:480px){#p-pdf .sheet-nav{gap:3px;padding:0}#p-pdf .sheet-nav select{width:80px;max-width:80px;padding:4px 5px}#p-pdf .sheet-nav button{min-width:30px;padding:4px 7px}#p-pdf #pdf{padding:5px 8px}}
 @media(max-width:480px){.tabs{gap:4px;padding:8px 12px 0}.tabs button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:.92rem}.bar>div{min-height:53px}main,.post-main{padding:10px 8px}.card,.post-card{padding:10px}.row>*{padding:5px 4px;font-size:.85rem}header{padding:16px 12px 6px}.bar>div{padding:8px 12px}}
@@ -191,23 +199,39 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline
 <section class="card">
   <h2>Ajustar imagem</h2>
   <div class="stage"><canvas id="a-cv"></canvas></div>
-  <div class="zoom"><span>Zoom</span><input id="a-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input id="a-num" type="text" class="num" inputmode="decimal" enterkeyhint="done" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
-  <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
-  <label class="label-control"><input type="checkbox" id="a-guide" checked><span>Guia vermelha (37 mm)</span></label>
-  <div class="cor"><span>Cor do anel</span><input type="color" id="a-ring" value="#000000" aria-label="Seletor de cor do anel"><input type="text" id="a-ring-hex" class="num" value="#000000" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do anel em hexadecimal"></div>
-  <div class="pad" aria-label="Mover a arte">
-    <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima" disabled>▲</button>
-    <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda" disabled>◀</button>
-    <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita" disabled>▶</button>
-    <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo" disabled>▼</button>
+  <div class="subtabs" role="tablist" aria-label="Controles">
+    <button type="button" role="tab" data-st="arte">Arte</button>
+    <button type="button" role="tab" data-st="zoom">Zoom</button>
+    <button type="button" role="tab" data-st="mover">Mover</button>
+    <button type="button" role="tab" data-st="etc">Etc</button>
   </div>
-  <div class="hint">Cada toque move a arte 0,1 mm (segure para repetir). No computador, as setas do teclado também movem.</div>
-  <div class="cor"><span>Cor do fundo</span><input type="color" id="a-color" value="#ffffff" aria-label="Seletor de cor do fundo"><input type="text" id="a-hex" class="num" value="#FFFFFF" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do fundo em hexadecimal"><button type="button" id="a-clear-bg" aria-label="Limpar fundo (voltar para branco)" disabled>Limpar</button></div>
-  <div class="hint">A cor aparece onde a arte não cobre o círculo (zoom abaixo de 1,00 ou arte deslocada).</div>
-  <div class="hint">A linha vermelha (37 mm) é só um guia; a imagem baixada não tem essa linha nem o anel.</div>
-  <div class="row">
-    <label class="btn">Adicionar imagem<input type="file" id="a-file" accept="image/*"></label>
-    <button type="button" id="a-clear" disabled>Limpar</button>
+  <div class="subpanel" data-sp="arte" role="tabpanel">
+    <div class="row">
+      <label class="btn">Adicionar imagem<input type="file" id="a-file" accept="image/*"></label>
+      <button type="button" id="a-clear" disabled>Limpar</button>
+    </div>
+  </div>
+  <div class="subpanel" data-sp="zoom" role="tabpanel">
+    <div class="zoom"><span>Zoom</span><input id="a-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input id="a-num" type="text" class="num" inputmode="decimal" enterkeyhint="done" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
+    <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
+  </div>
+  <div class="subpanel" data-sp="mover" role="tabpanel">
+    <div class="pad" aria-label="Mover a arte">
+      <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima" disabled>▲</button>
+      <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda" disabled>◀</button>
+      <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita" disabled>▶</button>
+      <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo" disabled>▼</button>
+    </div>
+    <div class="hint">Cada toque move a arte 0,1 mm (segure para repetir). No computador, as setas do teclado também movem.</div>
+  </div>
+  <div class="subpanel" data-sp="etc" role="tabpanel">
+    <label class="label-control"><input type="checkbox" id="a-guide" checked><span>Guia vermelha (37 mm)</span></label>
+    <div class="hint">A linha vermelha (37 mm) é só um guia; a imagem baixada não tem essa linha nem o anel.</div>
+    <div class="cor"><span>Cor do anel</span><input type="color" id="a-ring" value="#000000" aria-label="Seletor de cor do anel"><button type="button" id="a-pick-ring" class="pick" aria-pressed="false" aria-label="Pegar a cor da imagem (conta-gotas)" title="Pegar a cor da imagem" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg></button><input type="text" id="a-ring-hex" class="num" value="#000000" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do anel em hexadecimal"></div>
+    <div class="hint" id="a-pick-ring-hint" hidden></div>
+    <div class="cor"><span>Cor do fundo</span><input type="color" id="a-color" value="#ffffff" aria-label="Seletor de cor do fundo"><button type="button" id="a-pick" class="pick" aria-pressed="false" aria-label="Pegar a cor da imagem (conta-gotas)" title="Pegar a cor da imagem" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg></button><input type="text" id="a-hex" class="num" value="#FFFFFF" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do fundo em hexadecimal"><button type="button" id="a-clear-bg" aria-label="Limpar fundo (voltar para branco)" disabled>Limpar</button></div>
+    <div class="hint" id="a-pick-hint" hidden></div>
+    <div class="hint">A cor aparece onde a arte não cobre o círculo (zoom abaixo de 1,00 ou arte deslocada).</div>
   </div>
 </section>
 </main>
@@ -225,33 +249,48 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline
     <canvas id="post-cv" width="1920" height="2400" aria-label="Prévia do post: botton na foto"></canvas>
     <img id="post-logo" src="pokebottons-logo-escuro.png" alt="Logo PokéBottons" hidden>
   </div>
-  <div class="post-zoom"><span>Zoom</span><input id="post-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da foto"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input id="post-num" type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
-  <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
-  <div class="post-pad" aria-label="Mover a foto">
-    <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima" disabled>▲</button>
-    <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda" disabled>◀</button>
-    <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita" disabled>▶</button>
-    <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo" disabled>▼</button>
+  <div class="subtabs" role="tablist" aria-label="Controles">
+    <button type="button" role="tab" data-st="arte">Arte</button>
+    <button type="button" role="tab" data-st="zoom">Zoom</button>
+    <button type="button" role="tab" data-st="mover">Mover</button>
+    <button type="button" role="tab" data-st="etc">Etc</button>
   </div>
-  <div class="hint">Cada toque move a foto 0,1 mm. Segure para repetir. No computador, as setas também movem.</div>
-  <div class="post-actions">
-    <label class="btn">Adicionar imagem<input type="file" id="post-file" accept="image/*"></label>
-    <button type="button" id="post-clear" disabled>Limpar</button>
+  <div class="subpanel" data-sp="arte" role="tabpanel">
+    <div class="post-actions">
+      <label class="btn">Adicionar imagem<input type="file" id="post-file" accept="image/*"></label>
+      <button type="button" id="post-clear" disabled>Limpar</button>
+    </div>
   </div>
-  <div class="post-actions">
-    <label class="btn">Trocar logo<input type="file" id="post-logo-file" accept="image/*"></label>
-    <button type="button" id="post-logo-reset" aria-label="Limpar logo (voltar para a logo padrão)">Limpar</button>
+  <div class="subpanel" data-sp="zoom" role="tabpanel">
+    <div class="post-zoom"><span>Zoom</span><input id="post-rg" type="range" min="-2" max="2" step="0.005" aria-label="Zoom da foto"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input id="post-num" type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
+    <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
   </div>
-  <div class="hint" id="post-logo-info">A arte entra no botton da foto, em pé, com a luz da foto. Logo no topo, para fundo escuro (“Poké” em branco): 960 × 192 px, proporção 5:1.</div>
+  <div class="subpanel" data-sp="mover" role="tabpanel">
+    <div class="post-pad" aria-label="Mover a foto">
+      <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima" disabled>▲</button>
+      <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda" disabled>◀</button>
+      <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita" disabled>▶</button>
+      <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo" disabled>▼</button>
+    </div>
+    <div class="hint">Cada toque move a foto 0,1 mm. Segure para repetir. No computador, as setas também movem.</div>
+  </div>
+  <div class="subpanel" data-sp="etc" role="tabpanel">
+    <div class="post-actions">
+      <label class="btn">Trocar logo<input type="file" id="post-logo-file" accept="image/*"></label>
+      <button type="button" id="post-logo-reset" aria-label="Limpar logo (voltar para a logo padrão)">Limpar</button>
+    </div>
+    <div class="hint" id="post-logo-info">A arte entra no botton da foto, em pé, com a luz da foto. Logo no topo, para fundo escuro (“Poké” em branco): 960 × 192 px, proporção 5:1.</div>
+  </div>
 </section>
 </main>
 </div>
 
 <footer>
-  <p><strong>PokéCanvas</strong> (v.1.0) — <a href="https://github.com/limaoruan/pokecanvas" target="_blank" rel="noopener noreferrer">Repositório</a></p>
+  <p><strong>PokéCanvas</strong> (v.1.1) — <a href="https://github.com/limaoruan/pokecanvas" target="_blank" rel="noopener noreferrer">Repositório</a></p>
   <p>© 2026 <a href="https://www.instagram.com/limaoruan" target="_blank" rel="noopener noreferrer">Ruan Oliveira Lima</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC-BY-SA 4.0</a></p>
   <p>Ferramentas para ajustar imagens, preparar folhas A4 e criar posts para bottons de 37mm (3,7cm).</p>
   <p>Processamento local: suas imagens são processadas diretamente no navegador.</p>
+  <p><span id="save-info">As artes e os ajustes ficam salvos neste aparelho.</span> <button type="button" id="wipe" class="linkbtn">Apagar dados salvos</button></p>
 </footer>
 
 <div id="progress-overlay" class="progress-overlay" hidden aria-live="polite" aria-busy="true">
@@ -263,8 +302,25 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline
 </div>
 
 <script>
+function newBid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);} // id da imagem guardada no aparelho
 function holdRepeat(b,fn){let t=null;const stop=()=>{if(t){clearInterval(t);t=null;}};b.addEventListener('pointerdown',e=>{e.preventDefault();fn();stop();t=setInterval(fn,90);});['pointerup','pointerleave','pointercancel','blur'].forEach(ev=>b.addEventListener(ev,stop));b.addEventListener('click',e=>{if(e.detail===0)fn();});} // toque: 1 passo; segurando, repete a cada 90 ms
-let guidePdf=true,guideImg=true; // guia vermelha ligada por padrão em cada aba
+function pickPixel(cv,c,e){ // cor do pixel da imagem tocado: {hex} ou {err:'fora'|'leitura'}
+  const r=cv.getBoundingClientRect(),ppm=cv.width/S.ringOut,m=cv.width/2;
+  const px=(e.clientX-r.left)*cv.width/r.width,py=(e.clientY-r.top)*cv.height/r.height;
+  const im=c.img,nw=im.naturalWidth,nh=im.naturalHeight,k=Math.max(S.ringIn/nw,S.ringIn/nh)*c.zoom*ppm;
+  const ix=Math.floor((px-(m+c.ox*ppm-nw*k/2))/k),iy=Math.floor((py-(m+c.oy*ppm-nh*k/2))/k);
+  if(Math.hypot(px-m,py-m)>S.ringIn/2*ppm||ix<0||iy<0||ix>=nw||iy>=nh)return{err:'fora'};
+  try{
+    const t=document.createElement('canvas');t.width=t.height=1;
+    const g=t.getContext('2d',{willReadFrequently:true});g.drawImage(im,ix,iy,1,1,0,0,1,1);
+    const d=g.getImageData(0,0,1,1).data,a=d[3],bg=/^#[0-9a-f]{6}$/i.test(c.bg||'')?c.bg:'#ffffff',b=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16));
+    return{hex:'#'+[0,1,2].map(i=>Math.round((d[i]*a+b[i]*(255-a))/255).toString(16).padStart(2,'0')).join('')}; // se for transparente, mistura com o fundo atual
+  }catch(err){return{err:'leitura'};}
+}
+function setupSubtabs(root,init,save){const bs=[...root.querySelectorAll('.subtabs button')],ps=[...root.querySelectorAll('.subpanel')];const set=n=>{save(n);bs.forEach(b=>{const on=b.dataset.st===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});ps.forEach(p=>p.hidden=p.dataset.sp!==n);};bs.forEach(b=>b.onclick=()=>set(b.dataset.st));set(init);} // subabas Arte | Zoom | Mover | Etc
+let guidePdf=true,guideImg=true,subPdf='arte'; // guia vermelha ligada por padrão em cada aba; subPdf = subaba aberta no card (lembrada ao trocar de botton)
+setupSubtabs(document.getElementById('p-img'),'arte',()=>{});
+setupSubtabs(document.getElementById('p-post'),'arte',()=>{});
 const S={outer:49,ringOut:43,ringIn:38,guide:37,pitch:50,x0:5,y0:5,cols:4,rows:5,max:20,pw:210,ph:297,label:'POKEBOTTONS'};
 let cards=[],uid=0,cur=0,sheets=[],sheetIndex=0;const inverted=true;
 const progressOverlay=document.getElementById('progress-overlay'),progressTitle=document.getElementById('progress-title'),progressFill=document.getElementById('progress-fill'),progressPercent=document.getElementById('progress-percent');
@@ -278,7 +334,7 @@ function canvasPng(cv){return new Promise((resolve,reject)=>cv.toBlob(b=>{if(!b)
 function blobDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();saveHold=Math.min(8000,1500+blob.size/1048576*80);setTimeout(()=>URL.revokeObjectURL(url),300000);}
 const list=document.getElementById('list');
-const mk=s=>({id:++uid,img:s?s.img:null,zoom:s?s.zoom:1,ox:s?s.ox:0,oy:s?s.oy:0,labelOn:s?s.labelOn!==false:true,label:s&&typeof s.label==='string'?s.label:S.label,ring:s&&s.ring?s.ring:'#000000'});
+const mk=s=>({id:++uid,img:s?s.img:null,zoom:s?s.zoom:1,ox:s?s.ox:0,oy:s?s.oy:0,labelOn:s?s.labelOn!==false:true,label:s&&typeof s.label==='string'?s.label:S.label,ring:s&&s.ring?s.ring:'#000000',blob:s&&s.blob||null,bid:s&&s.bid||null});
 const sheetSelect=document.getElementById('sheet-select'),sheetAdd=document.getElementById('sheet-add'),sheetDel=document.getElementById('sheet-del');
 function syncSheet(){if(sheets[sheetIndex])sheets[sheetIndex].cards=cards;}
 function updateSheetsUI(){
@@ -343,23 +399,39 @@ function build(){
     const el=document.createElement('section');el.className='card';
     el.innerHTML=`<h2>Botton ${cards.length-i} de ${cards.length}</h2>
       <div class="stage"><canvas></canvas></div>
-      <div class="zoom"><span>Zoom</span><input type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte ${cards.length-i}"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
-      <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
-      <label class="label-control"><input type="checkbox" class="label-toggle"><span>Texto</span><input type="text" class="label-text" maxlength="51" autocomplete="off" aria-label="Texto do anel, máximo de 51 caracteres"><span class="label-count">0/51</span></label>
-      <label class="label-control"><input type="checkbox" class="guide-toggle"><span>Guia vermelha (37 mm)</span></label>
-      <div class="cor"><span>Cor do anel</span><input type="color" class="ring-color" value="#000000" aria-label="Seletor de cor do anel"><input type="text" class="num ring-hex" value="#000000" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do anel em hexadecimal"></div>
-      <div class="pad pdf-pad" aria-label="Mover a arte">
-        <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima">▲</button>
-        <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda">◀</button>
-        <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita">▶</button>
-        <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo">▼</button>
+      <div class="subtabs" role="tablist" aria-label="Controles do botton">
+        <button type="button" role="tab" data-st="arte">Arte</button>
+        <button type="button" role="tab" data-st="zoom">Zoom</button>
+        <button type="button" role="tab" data-st="mover">Mover</button>
+        <button type="button" role="tab" data-st="etc">Etc</button>
       </div>
-      <div class="hint">Cada toque move a arte 0,1 mm (segure para repetir). A linha vermelha (37 mm) é só um guia e não vai para o PDF.</div>
-      <div class="row">
-        <label class="btn">Escolher arte<input type="file" accept="image/*"></label>
-        <button type="button" data-a="copy">Copiar</button>
-        <button type="button" data-a="add">Novo botton</button>
-        <button type="button" data-a="del">Remover</button>
+      <div class="subpanel" data-sp="arte" role="tabpanel">
+        <div class="row">
+          <label class="btn">Escolher arte<input type="file" accept="image/*"></label>
+          <button type="button" data-a="copy">Copiar</button>
+          <button type="button" data-a="add">Novo botton</button>
+          <button type="button" data-a="del">Remover</button>
+        </div>
+      </div>
+      <div class="subpanel" data-sp="zoom" role="tabpanel">
+        <div class="zoom"><span>Zoom</span><input type="range" min="-2" max="2" step="0.005" aria-label="Zoom da arte ${cards.length-i}"><button type="button" class="zstep" data-zd="-1" aria-label="Diminuir o zoom em 0,01">◀</button><input type="text" class="num" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Zoom de 0,25 a 4,00"><button type="button" class="zstep" data-zd="1" aria-label="Aumentar o zoom em 0,01">▶</button><span>×</span></div>
+        <div class="hint">De 0,25 a 4,00 (4× para menos e 4× para mais; um dígito antes da vírgula e dois depois). As setas ◀ ▶ ao lado do valor tiram ou põem 0,01 (segure para repetir).</div>
+      </div>
+      <div class="subpanel" data-sp="mover" role="tabpanel">
+        <div class="pad pdf-pad" aria-label="Mover a arte">
+          <button type="button" class="up" data-dx="0" data-dy="-1" aria-label="Mover para cima">▲</button>
+          <button type="button" class="lf" data-dx="-1" data-dy="0" aria-label="Mover para a esquerda">◀</button>
+          <button type="button" class="rt" data-dx="1" data-dy="0" aria-label="Mover para a direita">▶</button>
+          <button type="button" class="dn" data-dx="0" data-dy="1" aria-label="Mover para baixo">▼</button>
+        </div>
+        <div class="hint">Cada toque move a arte 0,1 mm (segure para repetir).</div>
+      </div>
+      <div class="subpanel" data-sp="etc" role="tabpanel">
+        <label class="label-control"><input type="checkbox" class="label-toggle"><span>Texto</span><input type="text" class="label-text" maxlength="51" autocomplete="off" aria-label="Texto do anel, máximo de 51 caracteres"><span class="label-count">0/51</span></label>
+        <label class="label-control"><input type="checkbox" class="guide-toggle"><span>Guia vermelha (37 mm)</span></label>
+        <div class="hint">A linha vermelha (37 mm) é só um guia e não vai para o PDF.</div>
+        <div class="cor"><span>Cor do anel</span><input type="color" class="ring-color" value="#000000" aria-label="Seletor de cor do anel"><button type="button" class="pick ring-pick" aria-pressed="false" aria-label="Pegar a cor da imagem (conta-gotas)" title="Pegar a cor da imagem" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg></button><input type="text" class="num ring-hex" value="#000000" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Cor do anel em hexadecimal"></div>
+        <div class="hint ring-pick-hint" hidden></div>
       </div>`;
     const cv=el.querySelector('canvas'),rg=el.querySelector('input[type=range]'),fi=el.querySelector('input[type=file]'),pdfPad=[...el.querySelectorAll('.pdf-pad button')];
     const redraw=()=>draw(cv,c,10,true,true,guidePdf);
@@ -367,6 +439,7 @@ function build(){
     const labelToggle=el.querySelector('.label-toggle'),labelText=el.querySelector('.label-text'),labelCount=el.querySelector('.label-count');
     const syncLabel=()=>{labelToggle.checked=c.labelOn!==false;labelText.value=c.label??S.label;labelCount.textContent=`${[...labelText.value].length}/51`;};
     syncLabel();
+    setupSubtabs(el,subPdf,n=>{subPdf=n;});
     const guideToggle=el.querySelector('.guide-toggle');guideToggle.checked=guidePdf;
     guideToggle.onchange=()=>{guidePdf=guideToggle.checked;redraw();};
     const ringC=el.querySelector('.ring-color'),ringH=el.querySelector('.ring-hex');
@@ -374,15 +447,28 @@ function build(){
     ringC.oninput=()=>{c.ring=ringC.value;ringH.value=c.ring.toUpperCase();redraw();};
     ringH.oninput=()=>{ringH.value=ringH.value.replace(/[^#0-9a-fA-F]/g,'');const h=normHex(ringH.value);if(h){c.ring=h;ringC.value=h;redraw();}};
     ringH.onchange=()=>{ringH.value=(c.ring||'#000000').toUpperCase();};
+    const ringP=el.querySelector('.ring-pick'),ringHint=el.querySelector('.ring-pick-hint'),RMSG='Toque na imagem, dentro do círculo, para pegar a cor do anel.';
+    let pickRing=false; // conta-gotas do anel (um toque na imagem e sai)
+    const setPickRing=on=>{pickRing=!!(on&&c.img);ringP.setAttribute('aria-pressed',pickRing);ringHint.textContent=RMSG;ringHint.hidden=!pickRing;cv.classList.toggle('picking',pickRing);};
+    ringP.disabled=!c.img;
+    ringP.onclick=()=>setPickRing(!pickRing);
+    el.querySelectorAll('.subtabs button').forEach(b=>b.addEventListener('click',()=>setPickRing(false)));
+    cv.addEventListener('click',e=>{
+      if(!pickRing||!c.img)return;
+      const r=pickPixel(cv,c,e);
+      if(r.err==='fora'){ringHint.textContent='Aí não tem imagem. '+RMSG;return;}
+      if(r.err){ringHint.textContent='Não consegui ler a cor dessa imagem.';return;}
+      c.ring=r.hex;ringC.value=r.hex;ringH.value=r.hex.toUpperCase();setPickRing(false);redraw();
+    });
     labelToggle.onchange=()=>{c.labelOn=labelToggle.checked;redraw();};
     labelText.oninput=()=>{c.label=[...labelText.value].slice(0,51).join('');labelText.value=c.label;labelCount.textContent=`${[...c.label].length}/51`;redraw();};
-    let last='';const sync=()=>{rg.value=Math.log2(c.zoom);num.value=last=c.zoom.toFixed(2).replace('.',',');pdfPad.forEach(b=>b.disabled=!c.img);};
+    let last='';const sync=()=>{rg.value=Math.log2(c.zoom);num.value=last=c.zoom.toFixed(2).replace('.',',');pdfPad.forEach(b=>b.disabled=!c.img);const rp=el.querySelector('.ring-pick');if(rp)rp.disabled=!c.img;};
     sync();
     rg.oninput=()=>{c.zoom=Math.pow(2,+rg.value);clamp(c);sync();redraw();};
     const okPrefix=(t,mn=0.25)=>okZoomPrefix(t,mn);
     num.oninput=()=>{let [a='',...r]=num.value.replace('.',',').replace(/[^\d,]/g,'').split(',');if(r.length&&!a)a='0';let t=a.slice(0,1);if(r.length)t+=','+r.join('').slice(0,2);if(!okPrefix(t))t=last;num.value=last=t;const v=parseFloat(t.replace(',','.'));if(v>=0.25&&v<=4){c.zoom=Math.round(v*100)/100;rg.value=Math.log2(c.zoom);clamp(c);redraw();}};
     num.onchange=()=>{const v=parseFloat(num.value.replace(',','.'));if(!isNaN(v))c.zoom=Math.min(4,Math.max(0.25,Math.round(v*100)/100));clamp(c);sync();redraw();};
-    const load=f=>{if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{c.img=im;c.zoom=1;c.ox=c.oy=0;sync();redraw();};im.src=URL.createObjectURL(f);};
+    const load=f=>{if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{c.img=im;c.blob=f;c.bid=newBid();c.zoom=1;c.ox=c.oy=0;sync();redraw();};im.src=URL.createObjectURL(f);};
     fi.onchange=()=>load(fi.files[0]);
     el.querySelectorAll('.zstep').forEach(b=>{const d=+b.dataset.zd*0.01;holdRepeat(b,()=>{c.zoom=Math.round(Math.min(4,Math.max(0.25,c.zoom+d))*100)/100;clamp(c);sync();redraw();});});
     cv.ondragover=e=>e.preventDefault();
@@ -444,7 +530,9 @@ document.addEventListener('keydown',e=>{
 const MINZ=0.25,MAXZ=4,STEP=0.1;
 const adj={img:null,zoom:1,ox:0,oy:0,bg:'#ffffff',ring:'#000000'};
 const $=id=>document.getElementById(id);
-const aCv=$('a-cv'),aRg=$('a-rg'),aNum=$('a-num'),aColor=$('a-color'),aHex=$('a-hex'),aFile=$('a-file'),aClear=$('a-clear'),aClearBg=$('a-clear-bg'),aDl=$('a-dl');
+const aCv=$('a-cv'),aRg=$('a-rg'),aNum=$('a-num'),aColor=$('a-color'),aHex=$('a-hex'),aFile=$('a-file'),aClear=$('a-clear'),aClearBg=$('a-clear-bg'),aDl=$('a-dl'),aPick=$('a-pick'),aPickHint=$('a-pick-hint'),aPickRing=$('a-pick-ring'),aPickRingHint=$('a-pick-ring-hint');
+let picking=null,pickTargets; // modo conta-gotas: null | 'bg' | 'ring' (um toque na imagem e sai)
+function setPick(t){picking=(t&&adj.img)?t:null;for(const k in pickTargets){const o=pickTargets[k],on=picking===k;o.btn.setAttribute('aria-pressed',on);o.hint.hidden=!on;if(on)o.hint.textContent=o.msg;}aCv.classList.toggle('picking',!!picking);}
 const pad=[...document.querySelectorAll('.pad button')];
 
 function clampAdj(c){
@@ -460,7 +548,7 @@ const aGuide=document.getElementById('a-guide');
 aGuide.onchange=()=>{guideImg=aGuide.checked;redrawA();};
 let aLast='';
 const aSync=()=>{aRg.value=Math.log2(adj.zoom);aNum.value=aLast=adj.zoom.toFixed(2).replace('.',',');};
-const updClear=()=>{aClear.disabled=!adj.img;aClearBg.disabled=adj.bg==='#ffffff';};
+const updClear=()=>{aClear.disabled=!adj.img;aClearBg.disabled=adj.bg==='#ffffff';aPick.disabled=aPickRing.disabled=!adj.img;if(!adj.img&&picking)setPick(null);};
 function refreshA(){
   const has=!!adj.img;
   pad.forEach(b=>b.disabled=!has);aDl.disabled=!has;updClear();
@@ -507,13 +595,27 @@ aRingHex.onchange=()=>{aRingHex.value=adj.ring.toUpperCase();};
 const loadA=f=>{
   if(!f||!f.type.startsWith('image/'))return;
   const im=new Image(),u=URL.createObjectURL(f);
-  im.onload=()=>{adj.img=im;adj.zoom=1;adj.ox=adj.oy=0;refreshA();URL.revokeObjectURL(u);};
+  im.onload=()=>{adj.img=im;adj.blob=f;adj.bid=newBid();adj.zoom=1;adj.ox=adj.oy=0;refreshA();URL.revokeObjectURL(u);};
   im.src=u;
 };
 aFile.onchange=()=>{loadA(aFile.files[0]);aFile.value='';};
 aCv.ondragover=e=>e.preventDefault();
 aCv.ondrop=e=>{e.preventDefault();loadA(e.dataTransfer.files[0]);};
 aClear.onclick=()=>{adj.img=null;adj.zoom=1;adj.ox=adj.oy=0;refreshA();}; // limpa só a imagem (zoom e posição voltam ao padrão); a cor do fundo é mantida
+pickTargets={
+  bg:{btn:aPick,hint:aPickHint,msg:'Toque na imagem, dentro do círculo, para pegar a cor do fundo.',apply:h=>{adj.bg=h;aColor.value=h;aHex.value=h.toUpperCase();}},
+  ring:{btn:aPickRing,hint:aPickRingHint,msg:'Toque na imagem, dentro do círculo, para pegar a cor do anel.',apply:h=>{adj.ring=h;aRing.value=h;aRingHex.value=h.toUpperCase();}}
+};
+aPick.onclick=()=>setPick(picking==='bg'?null:'bg');
+aPickRing.onclick=()=>setPick(picking==='ring'?null:'ring');
+document.querySelectorAll('#p-img .subtabs button').forEach(b=>b.addEventListener('click',()=>setPick(null)));
+aCv.addEventListener('click',e=>{
+  if(!picking||!adj.img)return;
+  const o=pickTargets[picking],r=pickPixel(aCv,adj,e);
+  if(r.err==='fora'){o.hint.textContent='Aí não tem imagem. '+o.msg;return;}
+  if(r.err){o.hint.textContent='Não consegui ler a cor dessa imagem.';return;}
+  o.apply(r.hex);setPick(null);updClear();redrawA();
+});
 aClearBg.onclick=()=>{adj.bg='#ffffff';aColor.value='#ffffff';aHex.value='#FFFFFF';updClear();redrawA();}; // limpa só o fundo: volta para branco
 
 aDl.onclick=async()=>{
@@ -538,7 +640,7 @@ const postView=$('post-cv'),postViewCtx=postView.getContext('2d'),postFile=$('po
 const postRg=$('post-rg'),postNum=$('post-num'),postPad=[...document.querySelectorAll('.post-pad button')];
 const POST_LOGO_DEFAULT='pokebottons-logo-escuro.png';
 let postLogo=new Image();
-let postImg=null,postNaturalW=0,postNaturalH=0,postZoom=1,postOx=0,postOy=0,postLast='1,00';
+let postImg=null,postNaturalW=0,postNaturalH=0,postZoom=1,postOx=0,postOy=0,postLast='1,00',postBlob=null,postBid=null,postLogoBlob=null,postLogoBid=null;
 const postCv={width:1920,height:1920}; // espaço de referência da arte: 38 mm = 1920 px (mesmo de antes)
 const POST_STEP=0.1*postCv.width/S.ringIn,POST_MIN=0.25,POST_MAX=4;
 const POST_SAVE_HOLD=7000; // tempo mínimo (ms) da mensagem "Salvando arquivo…" na aba Postar BTN
@@ -622,13 +724,14 @@ postView.addEventListener('wheel',e=>{e.preventDefault();setPostZoom(postZoom*(e
 postNum.oninput=()=>{let [a='',...r]=postNum.value.replace('.',',').replace(/[^\d,]/g,'').split(',');if(r.length&&!a)a='0';let t=a.slice(0,1);if(r.length)t+=','+r.join('').slice(0,2);const [x,y='']=t.split(',');const lo=parseFloat(x+'.'+y.padEnd(2,'0')),hi=parseFloat(x+'.'+y.padEnd(2,'9'));if(t&&!((hi>=POST_MIN)&&(lo<=POST_MAX)))t=postLast;postNum.value=postLast=t;const v=parseFloat(t.replace(',','.'));if(v>=POST_MIN&&v<=POST_MAX){postZoom=Math.round(v*100)/100;clampPostOffsets();postRg.value=Math.log2(postZoom);drawPostSlot();}};
 postNum.onchange=()=>{const v=parseFloat(postNum.value.replace(',','.'));if(!isNaN(v))setPostZoom(v);else syncPostZoom();};
 postPad.forEach(b=>{const dx=+b.dataset.dx,dy=+b.dataset.dy;let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null;}};b.addEventListener('pointerdown',e=>{e.preventDefault();movePost(dx,dy);stop();timer=setInterval(()=>movePost(dx,dy),90);});['pointerup','pointerleave','pointercancel','blur'].forEach(ev=>b.addEventListener(ev,stop));b.addEventListener('click',e=>{if(e.detail===0)movePost(dx,dy);});});
-const loadPost=f=>{if(!f||!f.type.startsWith('image/'))return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{postImg=im;postBg=edgeColor(im);postNaturalW=im.naturalWidth;postNaturalH=im.naturalHeight;postZoom=1;postOx=postOy=0;refreshPost();URL.revokeObjectURL(u);};im.src=u;};
+const loadPost=f=>{if(!f||!f.type.startsWith('image/'))return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{postImg=im;postBlob=f;postBid=newBid();postBg=edgeColor(im);postNaturalW=im.naturalWidth;postNaturalH=im.naturalHeight;postZoom=1;postOx=postOy=0;refreshPost();URL.revokeObjectURL(u);};im.src=u;};
 postFile.onchange=()=>{loadPost(postFile.files[0]);postFile.value='';};
 postView.ondragover=e=>e.preventDefault();
 postView.ondrop=e=>{e.preventDefault();loadPost(e.dataTransfer.files[0]);};
 postClear.onclick=()=>{postImg=null;postNaturalW=postNaturalH=0;postZoom=1;postOx=postOy=0;refreshPost();};
-postLogoFile.onchange=()=>{const f=postLogoFile.files[0];if(!f||!f.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=e=>{const data=e.target.result,im=new Image();im.onload=()=>{postLogo=im;postLogoPreview.src=data;postLogoInfo.textContent=`Logo carregada: ${im.naturalWidth} × ${im.naturalHeight} px (${(im.naturalWidth/im.naturalHeight).toFixed(2)}:1). Ela entra no topo, sobre o fundo escuro da foto; área de 960 × 192 px, proporção 5:1.`;postLogoFile.value='';refreshPost();};im.src=data;};reader.readAsDataURL(f);};
-postLogoReset.onclick=()=>{postLogo=new Image();postLogo.onload=()=>{postLogoPreview.src=POST_LOGO_DEFAULT;postLogoInfo.textContent='A arte entra no botton da foto, em pé, com a luz da foto. Logo no topo, para fundo escuro (“Poké” em branco): 960 × 192 px, proporção 5:1.';refreshPost();};postLogo.src=POST_LOGO_DEFAULT;};
+const setPostLogo=(f,bid)=>{const reader=new FileReader();reader.onload=e=>{const data=e.target.result,im=new Image();im.onload=()=>{postLogo=im;postLogoBlob=f;postLogoBid=bid||newBid();postLogoPreview.src=data;postLogoInfo.textContent=`Logo carregada: ${im.naturalWidth} × ${im.naturalHeight} px (${(im.naturalWidth/im.naturalHeight).toFixed(2)}:1). Ela entra no topo, sobre o fundo escuro da foto; área de 960 × 192 px, proporção 5:1.`;postLogoFile.value='';refreshPost();};im.src=data;};reader.readAsDataURL(f);};
+postLogoFile.onchange=()=>{const f=postLogoFile.files[0];if(!f||!f.type.startsWith('image/'))return;setPostLogo(f);};
+postLogoReset.onclick=()=>{postLogoBlob=postLogoBid=null;postLogo=new Image();postLogo.onload=()=>{postLogoPreview.src=POST_LOGO_DEFAULT;postLogoInfo.textContent='A arte entra no botton da foto, em pé, com a luz da foto. Logo no topo, para fundo escuro (“Poké” em branco): 960 × 192 px, proporção 5:1.';refreshPost();};postLogo.src=POST_LOGO_DEFAULT;};
 
 postDl.onclick=async()=>{
   if(!postImg||!postAssetsReady())return;const old=postDl.textContent;postDl.disabled=true;postDl.textContent='Preparando…';
@@ -658,6 +761,100 @@ $('t-post').onclick=()=>setTab('post');
 
 cards=[mk()];sheets=[{cards}];updateSheetsUI();build();refreshA();
 fontReady.then(()=>{build();redrawA();drawPostSlot();});
+
+// ===== Salvamento automático no aparelho (IndexedDB) =====
+// meta/state = só números e ids (leve); blobs/<id> = arquivo original de cada arte (gravado uma vez).
+const idb={db:null,
+  open(){return new Promise((ok,no)=>{const r=indexedDB.open('pokecanvas',1);r.onupgradeneeded=()=>{r.result.createObjectStore('meta');r.result.createObjectStore('blobs');};r.onsuccess=()=>{this.db=r.result;ok();};r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('bloqueado'));});},
+  run(st,mode,fn){return new Promise((ok,no)=>{const t=this.db.transaction(st,mode);let out;const q=fn(t.objectStore(st));if(q)q.onsuccess=()=>{out=q.result;};t.oncomplete=()=>ok(out);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new Error('abortado'));});},
+  get(st,k){return this.run(st,'readonly',o=>o.get(k));},
+  put(st,k,v){return this.run(st,'readwrite',o=>o.put(v,k));},
+  del(st,k){return this.run(st,'readwrite',o=>o.delete(k));},
+  keys(st){return this.run(st,'readonly',o=>o.getAllKeys());}
+};
+let pReady=false,pBusy=false,pLast='';const pSaved=new Set();
+const saveInfo=document.getElementById('save-info'),SAVE_OK='As artes e os ajustes ficam salvos neste aparelho.',SAVE_ERR='Não foi possível salvar neste aparelho (sem espaço ou navegação privada).';
+function pSnapshot(){
+  syncSheet();
+  const refs=new Map(),R=o=>{if(o.img&&o.blob&&o.bid){refs.set(o.bid,o.blob);return o.bid;}return null;};
+  const state={v:1,
+    pdf:{sheetIndex,cur,sheets:sheets.map(sh=>({cards:sh.cards.map(c=>({bid:R(c),zoom:c.zoom,ox:c.ox,oy:c.oy,labelOn:c.labelOn!==false,label:c.label,ring:c.ring}))}))},
+    img:{bid:R(adj),zoom:adj.zoom,ox:adj.ox,oy:adj.oy,bg:adj.bg,ring:adj.ring},
+    post:{bid:R({img:postImg,blob:postBlob,bid:postBid}),zoom:postZoom,ox:postOx,oy:postOy,logoBid:R({img:postLogoBlob,blob:postLogoBlob,bid:postLogoBid})}};
+  return{state,refs};
+}
+async function persistTick(){
+  if(!pReady||pBusy)return;pBusy=true;
+  try{
+    const{state,refs}=pSnapshot(),j=JSON.stringify(state),fresh=[...refs.keys()].filter(b=>!pSaved.has(b));
+    if(j===pLast&&!fresh.length)return;
+    for(const b of fresh){await idb.put('blobs',b,refs.get(b));pSaved.add(b);}
+    await idb.put('meta','state',state);pLast=j;
+    for(const b of [...pSaved])if(!refs.has(b)){await idb.del('blobs',b);pSaved.delete(b);}
+    saveInfo.textContent=SAVE_OK;
+  }catch(err){saveInfo.textContent=SAVE_ERR;}
+  finally{pBusy=false;}
+}
+function pLoadImg(bid){
+  return new Promise(async ok=>{
+    if(!bid)return ok(null);
+    const blob=await idb.get('blobs',bid);if(!blob)return ok(null);
+    const im=new Image(),u=URL.createObjectURL(blob);
+    im.onload=()=>{URL.revokeObjectURL(u);ok({im,blob,bid});};
+    im.onerror=()=>{URL.revokeObjectURL(u);ok(null);};
+    im.src=u;
+  });
+}
+async function restoreState(){
+  await idb.open();
+  (await idb.keys('blobs')).forEach(k=>pSaved.add(k));
+  const st=await idb.get('meta','state');
+  if(!st||st.v!==1){pReady=true;return false;}
+  // Gerar PDF
+  const newSheets=[];
+  for(const sh of (st.pdf&&st.pdf.sheets)||[]){
+    const cs=[];
+    for(const d of sh.cards||[]){
+      const r=await pLoadImg(d.bid);
+      const c=mk({img:r?r.im:null,blob:r?r.blob:null,bid:r?r.bid:null,zoom:d.zoom,ox:d.ox,oy:d.oy,labelOn:d.labelOn,label:d.label,ring:d.ring});
+      if(c.img)clamp(c);cs.push(c);
+    }
+    if(cs.length)newSheets.push({cards:cs});
+  }
+  if(newSheets.length){
+    sheets=newSheets;sheetIndex=Math.min(sheets.length-1,Math.max(0,+st.pdf.sheetIndex||0));
+    cards=sheets[sheetIndex].cards;cur=Math.min(cards.length-1,Math.max(0,+st.pdf.cur||0));
+  }
+  // Ajustar IMG
+  if(st.img){
+    const r=await pLoadImg(st.img.bid);
+    adj.img=r?r.im:null;adj.blob=r?r.blob:null;adj.bid=r?r.bid:null;
+    adj.zoom=st.img.zoom||1;adj.ox=st.img.ox||0;adj.oy=st.img.oy||0;adj.bg=st.img.bg||'#ffffff';adj.ring=st.img.ring||'#000000';
+    if(adj.img)clampAdj(adj);
+    aColor.value=adj.bg;aHex.value=adj.bg.toUpperCase();aRing.value=adj.ring;aRingHex.value=adj.ring.toUpperCase();
+  }
+  // Postar BTN
+  if(st.post){
+    const r=await pLoadImg(st.post.bid);
+    if(r){postImg=r.im;postBlob=r.blob;postBid=r.bid;postBg=edgeColor(r.im);postNaturalW=r.im.naturalWidth;postNaturalH=r.im.naturalHeight;postZoom=st.post.zoom||1;postOx=st.post.ox||0;postOy=st.post.oy||0;clampPostOffsets();}
+    if(st.post.logoBid){const blob=await idb.get('blobs',st.post.logoBid);if(blob)setPostLogo(blob,st.post.logoBid);}
+  }
+  pReady=true;return true;
+}
+// Reconstrói a tela depois de ler o que estava salvo; o salvamento só liga depois disso (para nunca apagar o que está guardado)
+restoreState().then(did=>{
+  if(did){updateSheetsUI();build();refreshA();redrawA();refreshPost();}
+}).catch(()=>{saveInfo.textContent=SAVE_ERR;});
+setInterval(persistTick,1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistTick();});
+window.addEventListener('pagehide',persistTick);
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // pede ao navegador para não apagar os dados sozinho
+document.getElementById('wipe').onclick=async()=>{
+  if(!confirm('Apagar todas as artes e ajustes salvos neste aparelho?'))return;
+  pReady=false;
+  try{if(idb.db)idb.db.close();await new Promise(ok=>{const q=indexedDB.deleteDatabase('pokecanvas');q.onsuccess=q.onerror=q.onblocked=()=>ok();setTimeout(ok,1500);});}catch(err){}
+  location.reload();
+};
 </script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
